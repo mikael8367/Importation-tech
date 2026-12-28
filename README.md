@@ -4,7 +4,7 @@ Mod experimental para Minecraft Java 1.12.2 (Forge 14.23.5.2860), em pt-BR, com 
 
 ## Estado honesto
 
-O protótipo registra dois geradores (carvão e solar), três máquinas de processamento (triturador, forno de liga e forno elétrico), minérios de cobre e estanho e energia Mekanism em Joules com compatibilidade Forge Energy. As GUIs próprias seguem o estilo clássico de inventário. O gerador solar produz 10 J/t sob luz do dia, céu aberto e luz direta, com armazenamento de 10.000 J. O forno elétrico processa minério de cobre e estanho em lingotes; também existem receitas de fundição no forno vanilla.
+O protótipo registra dois geradores (carvão e solar), três máquinas de processamento (triturador, forno de liga e forno elétrico), minérios de cobre, estanho e chumbo e energia Mekanism em Joules com compatibilidade Forge Energy. As GUIs próprias seguem o estilo clássico de inventário. O gerador solar produz 10 J/t sob luz do dia, céu aberto e luz direta, com armazenamento de 10.000 J. O forno elétrico processa minérios de cobre, estanho e chumbo em lingotes; o forno vanilla também funde esses minérios. O chumbo aparece em veios menores e mais profundos no Overworld, ainda sem balanceamento em jogo.
 
 As receitas e a distribuição dos minérios ainda são protótipos sem balanceamento ou validação em jogo. JEI está pendente. Não há release estável.
 
