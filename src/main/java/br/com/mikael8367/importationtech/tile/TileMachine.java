@@ -119,6 +119,8 @@ public class TileMachine extends TileEntity implements ITickable {
                 > inventory.getStackInSlot(2).getMaxStackSize())) return;
         progress++;
         energy.extractEnergy(20, false);
+        // Persist the updated energy and progress if the chunk is saved mid-cycle.
+        markDirty();
         if (progress >= 40) {
             inventory.extractItem(0, 1, false);
             inventory.insertItem(2, result, false);
