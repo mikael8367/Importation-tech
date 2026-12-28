@@ -19,9 +19,13 @@ import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.items.ItemStackHandler;
 
 public class TileMachine extends TileEntity implements ITickable, IStrictEnergyAcceptor {
+    private int progress = 0;
     protected final ItemStackHandler inventory = new ItemStackHandler(3) {
         @Override
         protected void onContentsChanged(int slot) {
+            // Any real input edit starts a fresh processing cycle. This prevents
+            // progress earned by one set of ingredients from carrying over.
+            if ((slot == 0 || slot == 1) && progress != 0) progress = 0;
             markDirty();
         }
     };
@@ -106,8 +110,6 @@ public class TileMachine extends TileEntity implements ITickable, IStrictEnergyA
             return energyJoules < MAX_ENERGY;
         }
     };
-    private int progress = 0;
-
     public ItemStackHandler getInventory() { return inventory; }
 
     public boolean isValidInput(int slot, ItemStack stack) {
