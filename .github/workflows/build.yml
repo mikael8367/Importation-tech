@@ -24,6 +24,9 @@ jobs:
         with:
           gradle-version: '4.10.3'
 
+      - name: Validate mod assets
+        run: python3 tools/validate_assets.py
+
       - name: Build Forge mod
         run: gradle build --no-daemon
 
