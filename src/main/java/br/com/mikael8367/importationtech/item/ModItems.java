@@ -34,8 +34,11 @@ public final class ModItems {
     public static final Item ALLOY_CHESTPLATE = addArmor("alloy_chestplate", EntityEquipmentSlot.CHEST);
     public static final Item ALLOY_LEGGINGS = addArmor("alloy_leggings", EntityEquipmentSlot.LEGS);
     public static final Item ALLOY_BOOTS = addArmor("alloy_boots", EntityEquipmentSlot.FEET);
+    private static final class AlloyPickaxe extends ItemPickaxe {
+        private AlloyPickaxe() { super(ALLOY_TOOL); }
+    }
     private static Item addPickaxe(String name) {
-        Item item = new ItemPickaxe(ALLOY_TOOL).setRegistryName(ImportationTech.MODID, name)
+        Item item = new AlloyPickaxe().setRegistryName(ImportationTech.MODID, name)
                 .setUnlocalizedName(ImportationTech.MODID + "." + name).setCreativeTab(ImportationTech.CREATIVE_TAB);
         ITEMS.add(item);
         return item;
