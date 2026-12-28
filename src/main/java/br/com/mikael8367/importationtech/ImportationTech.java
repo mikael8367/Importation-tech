@@ -2,6 +2,7 @@ package br.com.mikael8367.importationtech;
 
 import br.com.mikael8367.importationtech.block.ModBlocks;
 import br.com.mikael8367.importationtech.item.ModItems;
+import net.minecraft.item.ItemStack;
 import br.com.mikael8367.importationtech.proxy.CommonProxy;
 import br.com.mikael8367.importationtech.tile.TileMachine;
 import br.com.mikael8367.importationtech.tile.TileGenerator;
@@ -25,5 +26,9 @@ public class ImportationTech {
     @Mod.EventHandler public void preInit(FMLPreInitializationEvent event) { ModItems.init(); ModBlocks.init(); GameRegistry.registerTileEntity(TileGenerator.class, MODID + ":coal_generator"); GameRegistry.registerTileEntity(TileMachine.class, MODID + ":machine"); GameRegistry.registerWorldGenerator(new OreWorldGenerator(), 0);
         GuiHandler.register();
         proxy.preInit(); }
-    @Mod.EventHandler public void init(FMLInitializationEvent event) { proxy.init(); }
+    @Mod.EventHandler public void init(FMLInitializationEvent event) {
+        GameRegistry.addSmelting(ModBlocks.COPPER_ORE, new ItemStack(ModItems.COPPER_INGOT), 0.7F);
+        GameRegistry.addSmelting(ModBlocks.TIN_ORE, new ItemStack(ModItems.TIN_INGOT), 0.7F);
+        proxy.init();
+    }
 }
