@@ -28,7 +28,7 @@ public class GuiMachine extends GuiContainer {
         fontRenderer.drawString(" " + (machineContainer.getSyncedEnergy() * 2.5D) + " / " + (tile.getMaxEnergyFe() * 2.5D), 28, 61, 0x555047);
         String progress = Math.min(100, machineContainer.getSyncedProgress() * 100 / 40) + "%";
         fontRenderer.drawString(progress, 92, 59, 0x555047);
-        if (tile.isAlloyFurnace()) fontRenderer.drawString(new TextComponentTranslation("gui.importationtech.alloy_furnace.recipe").getUnformattedText(), 84, 59, 0x555047);
+        if (tile.isAlloyFurnace()) fontRenderer.drawString(new TextComponentTranslation("gui.importationtech.alloy_furnace.recipe").getUnformattedText(), 8, 69, 0x555047);
     }
 
     @Override protected void drawGuiContainerBackgroundLayer(float partialTicks, int mouseX, int mouseY) {

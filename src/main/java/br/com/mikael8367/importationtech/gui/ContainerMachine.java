@@ -12,6 +12,7 @@ import net.minecraftforge.items.SlotItemHandler;
 public class ContainerMachine extends Container {
     private final TileMachine tile;
     private final int machineSlotCount;
+    private final int outputContainerSlot;
     private int syncedEnergy;
     private int syncedProgress;
     private boolean syncInitialized;
@@ -19,6 +20,7 @@ public class ContainerMachine extends Container {
     public ContainerMachine(InventoryPlayer player, TileMachine tile) {
         this.tile = tile;
         this.machineSlotCount = tile.isAlloyFurnace() ? 3 : 2;
+        this.outputContainerSlot = tile.isAlloyFurnace() ? 2 : 1;
         addSlotToContainer(new SlotItemHandler(tile.getInventory(), 0, 56, 35) {
             @Override public boolean isItemValid(ItemStack stack) { return tile.isValidInput(0, stack); }
         });
@@ -63,12 +65,17 @@ public class ContainerMachine extends Container {
         Slot slot=inventorySlots.get(index);
         if(slot==null||!slot.getHasStack()) return empty;
         ItemStack stack=slot.getStack(), original=stack.copy();
-        if(index<machineSlotCount) {
-            if(!mergeItemStack(stack,machineSlotCount,inventorySlots.size(),true)) return empty;
+        if(index < machineSlotCount) {
+            if(index == outputContainerSlot) {
+                if(!mergeItemStack(stack,machineSlotCount,inventorySlots.size(),true)) return empty;
+            } else {
+                return empty;
+            }
         } else {
             int inputSlot=tile.getInputSlot(stack);
             if(inputSlot<0) return empty;
-            if(!mergeItemStack(stack,inputSlot,inputSlot+1,false)) return empty;
+            int inputContainerSlot = tile.isAlloyFurnace() && inputSlot == 1 ? 1 : 0;
+            if(!mergeItemStack(stack,inputContainerSlot,inputContainerSlot+1,false)) return empty;
         }
         if(stack.getCount()==original.getCount()) return empty;
         if(stack.isEmpty()) slot.putStack(ItemStack.EMPTY); else slot.onSlotChanged();

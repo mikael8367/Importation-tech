@@ -24,4 +24,6 @@ item.importationtech.lead_ingot.name=Lingote de chumbo
 tile.importationtech.lead_ore.name=Minério de chumbo
 gui.importationtech.alloy_furnace.recipe=2 cobre + 1 estanho
 
-gui.importationtech.alloy_furnace.recipe=2 cobre + 1 estanho
+item.importationtech.copper_dust=Pó de cobre
+item.importationtech.tin_dust=Pó de estanho
+item.importationtech.lead_dust=Pó de chumbo

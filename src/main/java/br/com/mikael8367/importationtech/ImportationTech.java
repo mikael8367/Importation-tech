@@ -32,6 +32,9 @@ public class ImportationTech {
         GameRegistry.addSmelting(ModBlocks.COPPER_ORE, new ItemStack(ModItems.COPPER_INGOT), 0.7F);
         GameRegistry.addSmelting(ModBlocks.TIN_ORE, new ItemStack(ModItems.TIN_INGOT), 0.7F);
         GameRegistry.addSmelting(ModBlocks.LEAD_ORE, new ItemStack(ModItems.LEAD_INGOT), 0.7F);
+        GameRegistry.addSmelting(ModItems.COPPER_DUST, new ItemStack(ModItems.COPPER_INGOT), 0.35F);
+        GameRegistry.addSmelting(ModItems.TIN_DUST, new ItemStack(ModItems.TIN_INGOT), 0.35F);
+        GameRegistry.addSmelting(ModItems.LEAD_DUST, new ItemStack(ModItems.LEAD_INGOT), 0.35F);
         proxy.init();
     }
 }
