@@ -10,7 +10,7 @@ O forno de liga combina 2 lingotes de cobre e 1 de estanho para produzir 1 liga;
 
 ## Build e validação
 
-O GitHub Actions compilou o projeto e executou `tools/validate_assets.py`, que verifica JSON, decodificação e CRC de PNGs, referências de texturas vanilla e referências dos modelos/blockstates. A execução mais recente aprovada é [run 52375862608](https://github.com/mikael8367/Importation-tech/actions/runs/52375862608). O workflow também publica um JAR experimental baixável por 14 dias; ele **não** é uma release e o build não demonstra que o mod inicia ou funciona no jogo. Nenhum teste no cliente, servidor dedicado ou Galaxy A12 foi realizado. O repositório não inclui Gradle Wrapper.
+O GitHub Actions compilou o projeto e executou `tools/validate_assets.py`, que verifica JSON, decodificação e CRC de PNGs, referências de texturas vanilla e referências dos modelos/blockstates. A execução mais recente aprovada é [run 52377711128](https://github.com/mikael8367/Importation-tech/actions/runs/52377711128). O workflow também publica um JAR experimental baixável por 14 dias; ele **não** é uma release e o build não demonstra que o mod inicia ou funciona no jogo. Nenhum teste no cliente, servidor dedicado ou Galaxy A12 foi realizado. O repositório não inclui Gradle Wrapper.
 
 ## Dependência de energia
 
