@@ -6,6 +6,10 @@ Mod experimental para Minecraft Java 1.12.2 (Forge 14.23.5.2860), em pt-BR, com 
 
 Protótipo inicial em desenvolvimento. O código inclui registro de itens e blocos, gerador a carvão com energia Forge Energy, tile de máquina com inventário e processamento básico, e Gradle/ForgeGradle. Já existem alguns mapeamentos de receitas por máquina em código (por exemplo, crusher e alloy furnace), mas são protótipos sem balanceamento nem validação em jogo; ainda não constituem um sistema final de receitas. A interface, integração das receitas com GUI/JEI, modelos/texturas finais e validação em jogo ainda estão incompletos. Não há release/JAR pronto.
 
+## Build e validação
+
+O build automatizado do GitHub Actions compilou o projeto com sucesso em 28/12/2026, usando Java 8, Gradle 4.10.3, ForgeGradle 3.0.197 e Forge 1.12.2-14.23.5.2860. Isso confirma a compilação naquele commit, mas **não** confirma que o mod inicia ou funciona corretamente no cliente, em servidor dedicado ou no Galaxy A12. Nenhum teste dentro do Minecraft foi realizado. O repositório ainda não inclui Gradle Wrapper, então o build local exige instalar as ferramentas compatíveis.
+
 ## Dados ao quebrar máquinas — limitação conhecida
 
 As máquinas guardam inventário e energia no TileEntity (persistidos no NBT do bloco), mas ainda não serializam esses dados em seu ItemBlock nem soltam o conteúdo ao serem removidas. Portanto, quebrar uma máquina atualmente perde os itens dos slots e a energia armazenada; o bloco/item da máquina segue o comportamento normal de drop do Minecraft/Forge. Não trate esse drop do bloco como um backup dos dados internos.
@@ -24,14 +28,10 @@ Esse comportamento ainda não foi validado em jogo. Em particular, o código nã
 - Se algum dia forem gravados dados do tile no ItemBlock, implementar também a restauração segura na colocação, validar NBT e impedir que estado arbitrário ou malformado cause duplicação/itens inválidos. Isso não está implementado.
 - Testar em Forge 1.12.2 servidor e cliente: quebra normal com slots vazios/ocupados e energia/progresso, criativo, explosão, silk touch/fortune, drop cancelado e substituição do bloco; verificar drops/estado antes e depois. Não considerar a correção validada sem estes testes.
 
-## Build
-
-Requer JDK 8. Execute `./gradlew build` depois de adicionar o Gradle Wrapper (ainda não incluído). O build depende de baixar ForgeGradle/Forge e não foi executado neste ambiente. O alvo de build local deverá ser testado antes de instalar.
-
 ## Próximos passos
 
 - Corrigir e testar a recuperação dos dados de máquina ao quebrar, seguindo o checklist acima.
 - Desenvolver e balancear as receitas específicas de cada máquina, e integrar entradas/saídas à GUI e ao JEI; os mapeamentos existentes são protótipos não validados.
 - Finalizar modelos e criar texturas distintas para cada máquina; os arquivos de modelo atuais existem, mas ainda usam referências visuais vanilla/placeholder.
 - Adicionar testes automatizados de receitas, energia, persistência e compatibilidade com Forge 1.12.2.
-- Executar cliente dedicado e confirmar jogabilidade, consumo de memória e FPS em hardware real.
+- Executar cliente e servidor dedicado e confirmar jogabilidade, consumo de memória e FPS em hardware real.
