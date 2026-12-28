@@ -19,7 +19,7 @@ public class ClientProxy extends CommonProxy {
         BlockPos pos = new BlockPos(x, y, z);
         if (id == ModGuis.COAL_GENERATOR && world.getTileEntity(pos) instanceof TileGenerator)
             return new GuiCoalGenerator(player.inventory, (TileGenerator) world.getTileEntity(pos));
-        if ((id == ModGuis.CRUSHER || id == ModGuis.ALLOY_FURNACE) && world.getTileEntity(pos) instanceof TileMachine)
+        if ((id == ModGuis.CRUSHER || id == ModGuis.ALLOY_FURNACE || id == ModGuis.ELECTRIC_FURNACE) && world.getTileEntity(pos) instanceof TileMachine)
             return new GuiMachine(player.inventory, (TileMachine) world.getTileEntity(pos), id);
         return null;
     }

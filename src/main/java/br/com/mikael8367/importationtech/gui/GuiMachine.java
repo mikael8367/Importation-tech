@@ -18,7 +18,7 @@ public class GuiMachine extends GuiContainer {
     public GuiMachine(InventoryPlayer player, TileMachine tile, int guiId) {
         super(new ContainerMachine(player, tile)); this.machineContainer=(ContainerMachine)inventorySlots; this.tile = tile;
         this.xSize = 176; this.ySize = 166;
-        this.title = new TextComponentTranslation(guiId == ModGuis.CRUSHER ? "gui.importationtech.crusher" : "gui.importationtech.alloy_furnace");
+        this.title = new TextComponentTranslation(guiId == ModGuis.CRUSHER ? "gui.importationtech.crusher" : (guiId == ModGuis.ELECTRIC_FURNACE ? "gui.importationtech.electric_furnace" : "gui.importationtech.alloy_furnace"));
     }
 
     @Override protected void drawGuiContainerForegroundLayer(int mouseX, int mouseY) {

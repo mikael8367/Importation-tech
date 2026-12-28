@@ -13,3 +13,5 @@ tile.importationtech.tin_ore.name=Minério de estanho
 gui.importationtech.coal_generator=Gerador a carvão
 gui.importationtech.crusher=Triturador elétrico
 gui.importationtech.alloy_furnace=Forno de liga elétrico
+tile.importationtech.electric_furnace.name=Forno elétrico
+gui.importationtech.electric_furnace=Forno elétrico
