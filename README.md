@@ -6,12 +6,31 @@ Mod experimental para Minecraft Java 1.12.2 (Forge 14.23.5.2860), em pt-BR, com 
 
 Protótipo inicial em desenvolvimento. O código inclui registro de itens e blocos, gerador a carvão com energia Forge Energy, tile de máquina com inventário e processamento básico, e Gradle/ForgeGradle. A interface, integração das receitas aos blocos/máquinas, modelos/texturas finais e validação em jogo ainda estão incompletos. Não há release/JAR pronto.
 
+## Dados ao quebrar máquinas — limitação conhecida
+
+As máquinas guardam inventário e energia no TileEntity (persistidos no NBT do bloco), mas ainda não serializam esses dados em seu ItemBlock nem soltam o conteúdo ao serem removidas. Portanto, quebrar uma máquina atualmente perde os itens dos slots e a energia armazenada; o bloco/item da máquina segue o comportamento normal de drop do Minecraft/Forge. Não trate esse drop do bloco como um backup dos dados internos.
+
+Esse comportamento ainda não foi validado em jogo. Em particular, o código não define política especial para modo criativo, explosões, silk touch ou fortune; não assuma que esses casos preservam o conteúdo ou que a energia é recuperável. A perda do conteúdo e da energia é uma limitação conhecida, não um comportamento intencional de design.
+
+### Checklist antes de implementar recuperação
+
+- Escolher e documentar escopo: apenas colheita normal por jogador, ou também explosões e outras remoções; definir explicitamente o que acontece no criativo.
+- Capturar estado do TileEntity antes de sua invalidação/remoção. Confirmar o fluxo real de chamadas do Forge 1.12.2 para a rota escolhida; não ler o tile depois de `breakBlock`/invalidação.
+- Garantir uma única fonte de drops: manter o drop normal do ItemBlock da máquina e emitir somente conteúdo separado, nunca um segundo ItemBlock.
+- Evitar duplicação em colheita, explosão, atualizações/substituições de bloco e chamadas repetidas; evitar perdas se o drop for suprimido ou se a remoção não concluir.
+- Definir quais slots podem ser recuperados e como emitir pilhas corretamente; avaliar inventário cheio, limites de stack e itens com NBT. Não alterar diretamente pilhas retornadas por `IItemHandler`.
+- Definir uma política explícita para energia e progresso. Se não forem serializados na máquina dropada ou emitidos por mecanismo seguro, informar que serão perdidos; não fabricar um item de energia sem formato de dados e compatibilidade definidos.
+- Confirmar que silk touch/fortune não multipliquem nem mudem o conteúdo recuperado; esses encantamentos governam drops normais, não devem escalar inventário/energia de TileEntity.
+- Se algum dia forem gravados dados do tile no ItemBlock, implementar também a restauração segura na colocação, validar NBT e impedir que estado arbitrário ou malformado cause duplicação/itens inválidos. Isso não está implementado.
+- Testar em Forge 1.12.2 servidor e cliente: quebra normal com slots vazios/ocupados e energia/progresso, criativo, explosão, silk touch/fortune, drop cancelado e substituição do bloco; verificar drops/estado antes e depois. Não considerar a correção validada sem estes testes.
+
 ## Build
 
 Requer JDK 8. Execute `./gradlew build` depois de adicionar o Gradle Wrapper (ainda não incluído). O build depende de baixar ForgeGradle/Forge e não foi executado neste ambiente. O alvo de build local deverá ser testado antes de instalar.
 
 ## Próximos passos
 
+- Corrigir e testar a recuperação dos dados de máquina ao quebrar, seguindo o checklist acima.
 - Completar GUI/container, receitas específicas de cada máquina e saída/entrada apropriada.
 - Criar modelos 3D e texturas distintas para cada máquina; os modelos atuais são placeholders do JSON vanilla.
 - Adicionar testes automatizados de receitas, energia, persistência e compatibilidade com Forge 1.12.2.
