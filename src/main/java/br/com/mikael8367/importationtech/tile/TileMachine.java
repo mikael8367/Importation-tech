@@ -1,5 +1,7 @@
 package br.com.mikael8367.importationtech.tile;
 
+import br.com.mikael8367.importationtech.MekanismEnergyCapabilities;
+
 import br.com.mikael8367.importationtech.recipe.Recipes;
 import mekanism.api.energy.IStrictEnergyAcceptor;
 import net.minecraft.item.ItemStack;
@@ -178,7 +180,9 @@ public class TileMachine extends TileEntity implements ITickable, IStrictEnergyA
     @Override
     public boolean hasCapability(Capability<?> c, EnumFacing f) {
         return (c == CapabilityItemHandler.ITEM_HANDLER_CAPABILITY && f != null)
-                || c == CapabilityEnergy.ENERGY || super.hasCapability(c, f);
+                || c == CapabilityEnergy.ENERGY
+                || c == MekanismEnergyCapabilities.ENERGY_ACCEPTOR
+                || super.hasCapability(c, f);
     }
 
     @SuppressWarnings("unchecked")
@@ -186,6 +190,7 @@ public class TileMachine extends TileEntity implements ITickable, IStrictEnergyA
     public <T> T getCapability(Capability<T> c, EnumFacing f) {
         if (c == CapabilityItemHandler.ITEM_HANDLER_CAPABILITY) return (T) automationInventory;
         if (c == CapabilityEnergy.ENERGY) return (T) energyCapability;
+        if (c == MekanismEnergyCapabilities.ENERGY_ACCEPTOR) return (T) this;
         return super.getCapability(c, f);
     }
 }

@@ -10,7 +10,7 @@
     "logoFile": "",
     "screenshots": [],
     "dependencies": [
-      { "modid": "mekanism", "mandatory": true, "versionRange": "[9.8.3.390,)", "ordering": "AFTER", "side": "BOTH" }
+      { "modid": "mekanism", "mandatory": true, "versionRange": "[9.8.3,)", "ordering": "AFTER", "side": "BOTH" }
     ]
   }
 ]

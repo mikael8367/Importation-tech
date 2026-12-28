@@ -1,5 +1,7 @@
 package br.com.mikael8367.importationtech.tile;
 
+import br.com.mikael8367.importationtech.MekanismEnergyCapabilities;
+
 import mekanism.api.energy.IStrictEnergyOutputter;
 import mekanism.api.energy.IStrictEnergyStorage;
 import net.minecraft.init.Blocks;
@@ -152,7 +154,9 @@ public class TileGenerator extends TileEntity implements ITickable, IStrictEnerg
     @Override
     public boolean hasCapability(Capability<?> c, EnumFacing f) {
         return (c == CapabilityItemHandler.ITEM_HANDLER_CAPABILITY && f != null)
-                || c == CapabilityEnergy.ENERGY || super.hasCapability(c, f);
+                || c == CapabilityEnergy.ENERGY
+                || c == MekanismEnergyCapabilities.ENERGY_OUTPUTTER
+                || super.hasCapability(c, f);
     }
 
     @SuppressWarnings("unchecked")
@@ -160,6 +164,7 @@ public class TileGenerator extends TileEntity implements ITickable, IStrictEnerg
     public <T> T getCapability(Capability<T> c, EnumFacing f) {
         if (c == CapabilityItemHandler.ITEM_HANDLER_CAPABILITY) return (T) inv;
         if (c == CapabilityEnergy.ENERGY) return (T) energyCapability;
+        if (c == MekanismEnergyCapabilities.ENERGY_OUTPUTTER) return (T) this;
         return super.getCapability(c, f);
     }
 }
