@@ -4,7 +4,7 @@ Mod experimental para Minecraft Java 1.12.2 (Forge 14.23.5.2860), em pt-BR, com 
 
 ## Estado honesto
 
-Protótipo inicial em desenvolvimento. O código inclui registro de itens e blocos, gerador a carvão com energia Forge Energy, tile de máquina com inventário e processamento básico, e Gradle/ForgeGradle. A interface, integração das receitas aos blocos/máquinas, modelos/texturas finais e validação em jogo ainda estão incompletos. Não há release/JAR pronto.
+Protótipo inicial em desenvolvimento. O código inclui registro de itens e blocos, gerador a carvão com energia Forge Energy, tile de máquina com inventário e processamento básico, e Gradle/ForgeGradle. Já existem alguns mapeamentos de receitas por máquina em código (por exemplo, crusher e alloy furnace), mas são protótipos sem balanceamento nem validação em jogo; ainda não constituem um sistema final de receitas. A interface, integração das receitas com GUI/JEI, modelos/texturas finais e validação em jogo ainda estão incompletos. Não há release/JAR pronto.
 
 ## Dados ao quebrar máquinas — limitação conhecida
 
@@ -31,7 +31,7 @@ Requer JDK 8. Execute `./gradlew build` depois de adicionar o Gradle Wrapper (ai
 ## Próximos passos
 
 - Corrigir e testar a recuperação dos dados de máquina ao quebrar, seguindo o checklist acima.
-- Completar GUI/container, receitas específicas de cada máquina e saída/entrada apropriada.
+- Desenvolver e balancear as receitas específicas de cada máquina, e integrar entradas/saídas à GUI e ao JEI; os mapeamentos existentes são protótipos não validados.
 - Finalizar modelos e criar texturas distintas para cada máquina; os arquivos de modelo atuais existem, mas ainda usam referências visuais vanilla/placeholder.
 - Adicionar testes automatizados de receitas, energia, persistência e compatibilidade com Forge 1.12.2.
 - Executar cliente dedicado e confirmar jogabilidade, consumo de memória e FPS em hardware real.
