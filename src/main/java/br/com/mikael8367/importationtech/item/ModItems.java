@@ -2,6 +2,7 @@ package br.com.mikael8367.importationtech.item;
 import br.com.mikael8367.importationtech.ImportationTech;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemArmor;
+import net.minecraft.item.ItemSword;
 import net.minecraft.inventory.EntityEquipmentSlot;
 import net.minecraft.init.SoundEvents;
 import net.minecraftforge.common.util.EnumHelper;
@@ -24,11 +25,19 @@ public final class ModItems {
     public static final Item ALLOY_INGOT = add("alloy_ingot");
     public static final Item CIRCUIT = add("basic_circuit");
     public static final Item MACHINE_FRAME = add("machine_frame");
+    public static final Item.ToolMaterial ALLOY_TOOL = EnumHelper.addToolMaterial("ALLOY", 2, 650, 8.0F, 3.0F, 14);
+    public static final Item ALLOY_SWORD = addSword("alloy_sword");
     public static final ItemArmor.ArmorMaterial ALLOY_ARMOR = EnumHelper.addArmorMaterial("ALLOY", ImportationTech.MODID + ":alloy", 34, new int[]{3, 8, 6, 3}, 12, SoundEvents.ITEM_ARMOR_EQUIP_IRON, 1.0F);
     public static final Item ALLOY_HELMET = addArmor("alloy_helmet", EntityEquipmentSlot.HEAD);
     public static final Item ALLOY_CHESTPLATE = addArmor("alloy_chestplate", EntityEquipmentSlot.CHEST);
     public static final Item ALLOY_LEGGINGS = addArmor("alloy_leggings", EntityEquipmentSlot.LEGS);
     public static final Item ALLOY_BOOTS = addArmor("alloy_boots", EntityEquipmentSlot.FEET);
+    private static Item addSword(String name) {
+        Item item = new ItemSword(ALLOY_TOOL).setRegistryName(ImportationTech.MODID, name)
+                .setUnlocalizedName(ImportationTech.MODID + "." + name).setCreativeTab(ImportationTech.CREATIVE_TAB);
+        ITEMS.add(item);
+        return item;
+    }
     private static Item addArmor(String name, EntityEquipmentSlot slot) {
         Item item = new ItemArmor(ALLOY_ARMOR, 0, slot).setRegistryName(ImportationTech.MODID, name)
                 .setUnlocalizedName(ImportationTech.MODID + "." + name).setCreativeTab(ImportationTech.CREATIVE_TAB);
