@@ -16,6 +16,8 @@ public final class ModBlocks {
     public static final Block GENERATOR=add(new BlockGenerator());
     public static final Block CRUSHER=add(new BlockMachine("crusher", Material.IRON));
     public static final Block ALLOY_FURNACE=add(new BlockMachine("alloy_furnace", Material.IRON));
+    public static final Block COPPER_ORE=add(new BlockMineralOre("copper_ore"));
+    public static final Block TIN_ORE=add(new BlockMineralOre("tin_ore"));
     private static Block add(Block b){BLOCKS.add(b); ITEMS.add(new ItemBlock(b).setRegistryName(b.getRegistryName())); return b;}
     public static void init() {}
     @SubscribeEvent public static void register(RegistryEvent.Register<Block> e){for(Block b:BLOCKS)e.getRegistry().register(b);}

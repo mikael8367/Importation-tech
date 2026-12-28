@@ -5,6 +5,7 @@ import br.com.mikael8367.importationtech.item.ModItems;
 import br.com.mikael8367.importationtech.proxy.CommonProxy;
 import br.com.mikael8367.importationtech.tile.TileMachine;
 import br.com.mikael8367.importationtech.tile.TileGenerator;
+import br.com.mikael8367.importationtech.world.OreWorldGenerator;
 import net.minecraftforge.fml.common.registry.GameRegistry;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.SidedProxy;
@@ -20,6 +21,6 @@ public class ImportationTech {
     @SidedProxy(clientSide = "br.com.mikael8367.importationtech.proxy.ClientProxy", serverSide = "br.com.mikael8367.importationtech.proxy.CommonProxy")
     public static CommonProxy proxy;
 
-    @Mod.EventHandler public void preInit(FMLPreInitializationEvent event) { ModItems.init(); ModBlocks.init(); GameRegistry.registerTileEntity(TileGenerator.class, MODID + ":coal_generator"); GameRegistry.registerTileEntity(TileMachine.class, MODID + ":machine"); proxy.preInit(); }
+    @Mod.EventHandler public void preInit(FMLPreInitializationEvent event) { ModItems.init(); ModBlocks.init(); GameRegistry.registerTileEntity(TileGenerator.class, MODID + ":coal_generator"); GameRegistry.registerTileEntity(TileMachine.class, MODID + ":machine"); GameRegistry.registerWorldGenerator(new OreWorldGenerator(), 0); proxy.preInit(); }
     @Mod.EventHandler public void init(FMLInitializationEvent event) { proxy.init(); }
 }

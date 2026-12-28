@@ -6,3 +6,6 @@ item.importationtech.machine_frame.name=Estrutura de máquina
 tile.importationtech.coal_generator.name=Gerador a carvão
 tile.importationtech.crusher.name=Triturador elétrico
 tile.importationtech.alloy_furnace.name=Forno de liga elétrico
+
+tile.importationtech.copper_ore.name=Minério de cobre
+tile.importationtech.tin_ore.name=Minério de estanho
