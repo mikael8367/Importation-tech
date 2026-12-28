@@ -73,7 +73,7 @@ def check_json_assets() -> None:
                     for key, child in value.items():
                         if key == "model" and isinstance(child, str) and child.startswith("importationtech:"):
                             model_id = child.split(":", 1)[1]
-                            model_path = ASSETS / "models" / (model_id + ".json")
+                            model_path = ASSETS / "models" / "block" / (model_id + ".json")
                             if not model_path.is_file():
                                 errors.append(f"{path.relative_to(ROOT)}: missing referenced model {model_path.relative_to(ROOT)}")
                         else:
