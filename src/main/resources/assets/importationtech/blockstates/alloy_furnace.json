@@ -1,1 +1,7 @@
-ewogICJ2YXJpYW50cyI6IHsKICAgICJub3JtYWwiOiB7CiAgICAgICJtb2RlbCI6ICJpbXBvcnRhdGlvbnRlY2g6YWxsb3lfZnVybmFjZSIKICAgIH0KICB9Cn0K
+{
+  "variants": {
+    "normal": {
+      "model": "importationtech:alloy_furnace"
+    }
+  }
+}

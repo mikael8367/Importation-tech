@@ -8,5 +8,5 @@ public class BlockMachine extends Block {
  public BlockMachine(String id, Material material){super(material);setRegistryName(ImportationTech.MODID,id);setUnlocalizedName(ImportationTech.MODID+"."+id);setHardness(3F);setResistance(8F);setCreativeTab(net.minecraft.creativetab.CreativeTabs.REDSTONE);guiId=id.equals("crusher")?1:2;}
  @Override public boolean hasTileEntity(IBlockState s){return true;}
  @Override public TileEntity createTileEntity(World w,IBlockState s){return new TileMachine();}
- @Override public boolean onBlockActivated(World world,BlockPos pos,IBlockState state,EntityPlayer player,EnumFacing side,float hitX,float hitY,float hitZ){if(!world.isRemote)player.openGui(ImportationTech.INSTANCE,guiId,world,pos.getX(),pos.getY(),pos.getZ());return true;}
+ @Override public boolean onBlockActivated(World world,BlockPos pos,IBlockState state,EntityPlayer player,net.minecraft.util.EnumHand hand,EnumFacing side,float hitX,float hitY,float hitZ){if(!world.isRemote)player.openGui(ImportationTech.INSTANCE,guiId,world,pos.getX(),pos.getY(),pos.getZ());return true;}
 }
