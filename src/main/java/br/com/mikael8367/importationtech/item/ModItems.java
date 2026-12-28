@@ -11,6 +11,7 @@ public final class ModItems {
     public static final List<Item> ITEMS = new ArrayList<>();
     public static final Item COPPER_INGOT = add("copper_ingot");
     public static final Item TIN_INGOT = add("tin_ingot");
+    public static final Item LEAD_INGOT = add("lead_ingot");
     public static final Item ALLOY_INGOT = add("alloy_ingot");
     public static final Item CIRCUIT = add("basic_circuit");
     public static final Item MACHINE_FRAME = add("machine_frame");

@@ -31,6 +31,7 @@ public class ImportationTech {
     @Mod.EventHandler public void init(FMLInitializationEvent event) {
         GameRegistry.addSmelting(ModBlocks.COPPER_ORE, new ItemStack(ModItems.COPPER_INGOT), 0.7F);
         GameRegistry.addSmelting(ModBlocks.TIN_ORE, new ItemStack(ModItems.TIN_INGOT), 0.7F);
+        GameRegistry.addSmelting(ModBlocks.LEAD_ORE, new ItemStack(ModItems.LEAD_INGOT), 0.7F);
         proxy.init();
     }
 }

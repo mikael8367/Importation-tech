@@ -19,3 +19,6 @@ gui.importationtech.electric_furnace=Forno elétrico
 tile.importationtech.solar_generator.name=Gerador solar
 gui.importationtech.solar_generator=Gerador solar
 gui.importationtech.solar_generator.info=Gera 10 J/t sob luz solar direta
+
+item.importationtech.lead_ingot.name=Lingote de chumbo
+tile.importationtech.lead_ore.name=Minério de chumbo

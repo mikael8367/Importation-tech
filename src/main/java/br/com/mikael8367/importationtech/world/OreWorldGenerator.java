@@ -14,8 +14,10 @@ import net.minecraftforge.fml.common.IWorldGenerator;
 public class OreWorldGenerator implements IWorldGenerator {
     private static final IBlockState COPPER_ORE = ModBlocks.COPPER_ORE.getDefaultState();
     private static final IBlockState TIN_ORE = ModBlocks.TIN_ORE.getDefaultState();
+    private static final IBlockState LEAD_ORE = ModBlocks.LEAD_ORE.getDefaultState();
     private static final WorldGenMinable COPPER_VEIN = new WorldGenMinable(COPPER_ORE, 7, state -> state.getBlock() == Blocks.STONE);
     private static final WorldGenMinable TIN_VEIN = new WorldGenMinable(TIN_ORE, 6, state -> state.getBlock() == Blocks.STONE);
+    private static final WorldGenMinable LEAD_VEIN = new WorldGenMinable(LEAD_ORE, 5, state -> state.getBlock() == Blocks.STONE);
 
     @Override
     public void generate(Random random, int chunkX, int chunkZ, World world,
@@ -25,6 +27,7 @@ public class OreWorldGenerator implements IWorldGenerator {
         }
         generateVeins(COPPER_VEIN, world, random, chunkX, chunkZ, 7, 8, 48);
         generateVeins(TIN_VEIN, world, random, chunkX, chunkZ, 6, 6, 40);
+        generateVeins(LEAD_VEIN, world, random, chunkX, chunkZ, 4, 5, 32);
     }
 
     private void generateVeins(WorldGenMinable generator, World world, Random random,
