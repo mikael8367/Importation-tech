@@ -1,6 +1,8 @@
 package br.com.mikael8367.importationtech.tile;
 
+import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
@@ -14,6 +16,7 @@ import net.minecraftforge.items.CapabilityItemHandler;
 import net.minecraftforge.items.ItemStackHandler;
 
 public class TileGenerator extends TileEntity implements ITickable {
+    private final Item coalBlockItem = Item.getItemFromBlock(Blocks.COAL_BLOCK);
     private final ItemStackHandler inv = new ItemStackHandler(1) {
         @Override
         protected void onContentsChanged(int slot) {
@@ -23,7 +26,7 @@ public class TileGenerator extends TileEntity implements ITickable {
         @Override
         public boolean isItemValid(int slot, ItemStack stack) {
             return slot == 0 && !stack.isEmpty()
-                    && (stack.getItem() == Items.COAL || stack.getItem() == Items.COAL_BLOCK);
+                    && (stack.getItem() == Items.COAL || stack.getItem() == coalBlockItem);
         }
     };
 
@@ -68,7 +71,7 @@ public class TileGenerator extends TileEntity implements ITickable {
         if (burn <= 0 && !inv.getStackInSlot(0).isEmpty()) {
             ItemStack fuel = inv.getStackInSlot(0);
             int ticks = fuel.getItem() == Items.COAL ? 1600
-                    : fuel.getItem() == Items.COAL_BLOCK ? 16000 : 0;
+                    : fuel.getItem() == coalBlockItem ? 16000 : 0;
             if (ticks > 0) {
                 inv.extractItem(0, 1, false);
                 burn = maxBurn = ticks;
