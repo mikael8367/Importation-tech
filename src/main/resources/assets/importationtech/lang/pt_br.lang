@@ -15,3 +15,7 @@ gui.importationtech.crusher=Triturador elétrico
 gui.importationtech.alloy_furnace=Forno de liga elétrico
 tile.importationtech.electric_furnace.name=Forno elétrico
 gui.importationtech.electric_furnace=Forno elétrico
+
+tile.importationtech.solar_generator.name=Gerador solar
+gui.importationtech.solar_generator=Gerador solar
+gui.importationtech.solar_generator.info=Gera 10 J/t sob luz solar direta

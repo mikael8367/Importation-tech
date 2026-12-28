@@ -1,5 +1,6 @@
 package br.com.mikael8367.importationtech.block;
 import br.com.mikael8367.importationtech.ImportationTech;
+import br.com.mikael8367.importationtech.block.BlockSolarGenerator;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraftforge.event.RegistryEvent;
@@ -14,6 +15,7 @@ public final class ModBlocks {
     public static final List<Block> BLOCKS = new ArrayList<>();
     public static final List<Item> ITEMS = new ArrayList<>();
     public static final Block GENERATOR=add(new BlockGenerator());
+    public static final Block SOLAR_GENERATOR=add(new BlockSolarGenerator());
     public static final Block CRUSHER=add(new BlockMachine("crusher", Material.IRON));
     public static final Block ALLOY_FURNACE=add(new BlockMachine("alloy_furnace", Material.IRON));
     public static final Block ELECTRIC_FURNACE=add(new BlockMachine("electric_furnace", Material.IRON));

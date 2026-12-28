@@ -4,6 +4,7 @@ import br.com.mikael8367.importationtech.item.ModItems;
 import br.com.mikael8367.importationtech.gui.*;
 import br.com.mikael8367.importationtech.tile.TileGenerator;
 import br.com.mikael8367.importationtech.tile.TileMachine;
+import br.com.mikael8367.importationtech.tile.TileSolarGenerator;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
@@ -17,6 +18,8 @@ public class ClientProxy extends CommonProxy {
     }
     @Override public Object createClientGui(int id, EntityPlayer player, World world, int x, int y, int z) {
         BlockPos pos = new BlockPos(x, y, z);
+        if (id == ModGuis.SOLAR_GENERATOR && world.getTileEntity(pos) instanceof TileSolarGenerator)
+            return new GuiSolarGenerator(player.inventory, (TileSolarGenerator) world.getTileEntity(pos));
         if (id == ModGuis.COAL_GENERATOR && world.getTileEntity(pos) instanceof TileGenerator)
             return new GuiCoalGenerator(player.inventory, (TileGenerator) world.getTileEntity(pos));
         if ((id == ModGuis.CRUSHER || id == ModGuis.ALLOY_FURNACE || id == ModGuis.ELECTRIC_FURNACE) && world.getTileEntity(pos) instanceof TileMachine)
