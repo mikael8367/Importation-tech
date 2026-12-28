@@ -4,11 +4,11 @@ Mod experimental para Minecraft Java 1.12.2 (Forge 14.23.5.2860), em pt-BR, com 
 
 ## Estado honesto
 
-Protótipo inicial em desenvolvimento. O código inclui registro de itens e blocos, gerador a carvão com energia Forge Energy, tile de máquina com inventário e processamento básico, e Gradle/ForgeGradle. Já existem alguns mapeamentos de receitas por máquina em código (por exemplo, crusher e alloy furnace), mas são protótipos sem balanceamento nem validação em jogo; ainda não constituem um sistema final de receitas. A interface, integração das receitas com GUI/JEI, modelos/texturas finais e validação em jogo ainda estão incompletos. Não há release/JAR pronto.
+Protótipo inicial em desenvolvimento. O código inclui registro de itens e blocos, gerador a carvão com energia Forge Energy, tile de máquina com inventário e processamento básico, e Gradle/ForgeGradle. Já existem alguns mapeamentos de receitas por máquina em código (por exemplo, crusher e alloy furnace), mas são protótipos sem balanceamento nem validação em jogo; ainda não constituem um sistema final de receitas. A interface, integração das receitas com GUI/JEI, modelos e validação em jogo ainda estão incompletos. As três máquinas têm texturas pixel-art próprias, ainda não verificadas no jogo. Existe um JAR experimental gerado pelo CI, mas nenhuma release estável.
 
 ## Build e validação
 
-O build automatizado do GitHub Actions compilou o projeto com sucesso em 28/12/2026, usando Java 8, Gradle 4.10.3, ForgeGradle 3.0.197 e Forge 1.12.2-14.23.5.2860. Isso confirma a compilação naquele commit, mas **não** confirma que o mod inicia ou funciona corretamente no cliente, em servidor dedicado ou no Galaxy A12. Nenhum teste dentro do Minecraft foi realizado. O repositório ainda não inclui Gradle Wrapper, então o build local exige instalar as ferramentas compatíveis.
+O build automatizado do GitHub Actions compilou o projeto com sucesso em 28/12/2026, usando Java 8, Gradle 4.10.3, ForgeGradle 3.0.197 e Forge 1.12.2-14.23.5.2860. Isso confirma a compilação naquele commit, mas **não** confirma que o mod inicia ou funciona corretamente no cliente, em servidor dedicado ou no Galaxy A12. Nenhum teste dentro do Minecraft foi realizado. O repositório ainda não inclui Gradle Wrapper, então o build local exige instalar as ferramentas compatíveis. A partir do commit `95a3055`, o CI disponibiliza o JAR compilado como artefato na página da execução do GitHub Actions por 14 dias. O download pode exigir login no GitHub. Esse artefato é experimental e não é uma release nem prova de funcionamento no jogo.
 
 ## Dados ao quebrar máquinas — limitação conhecida
 
@@ -32,6 +32,6 @@ Esse comportamento ainda não foi validado em jogo. Em particular, o código nã
 
 - Corrigir e testar a recuperação dos dados de máquina ao quebrar, seguindo o checklist acima.
 - Desenvolver e balancear as receitas específicas de cada máquina, e integrar entradas/saídas à GUI e ao JEI; os mapeamentos existentes são protótipos não validados.
-- Finalizar modelos e criar texturas distintas para cada máquina; os arquivos de modelo atuais existem, mas ainda usam referências visuais vanilla/placeholder.
+- Revisar os modelos 3D e testar em jogo as texturas distintas já adicionadas às três máquinas.
 - Adicionar testes automatizados de receitas, energia, persistência e compatibilidade com Forge 1.12.2.
 - Executar cliente e servidor dedicado e confirmar jogabilidade, consumo de memória e FPS em hardware real.
