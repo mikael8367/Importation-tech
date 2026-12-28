@@ -1,0 +1,25 @@
+package br.com.mikael8367.importationtech;
+
+import br.com.mikael8367.importationtech.block.ModBlocks;
+import br.com.mikael8367.importationtech.item.ModItems;
+import br.com.mikael8367.importationtech.proxy.CommonProxy;
+import br.com.mikael8367.importationtech.tile.TileMachine;
+import br.com.mikael8367.importationtech.tile.TileGenerator;
+import net.minecraftforge.fml.common.registry.GameRegistry;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.common.SidedProxy;
+import net.minecraftforge.fml.common.event.FMLInitializationEvent;
+import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
+
+@Mod(modid = ImportationTech.MODID, name = ImportationTech.NAME, version = ImportationTech.VERSION, acceptedMinecraftVersions = "[1.12.2]")
+public class ImportationTech {
+    public static final String MODID = "importationtech";
+    public static final String NAME = "Importation Tech";
+    public static final String VERSION = "0.1.0";
+    @Mod.Instance(MODID) public static ImportationTech INSTANCE;
+    @SidedProxy(clientSide = "br.com.mikael8367.importationtech.proxy.ClientProxy", serverSide = "br.com.mikael8367.importationtech.proxy.CommonProxy")
+    public static CommonProxy proxy;
+
+    @Mod.EventHandler public void preInit(FMLPreInitializationEvent event) { ModItems.init(); ModBlocks.init(); GameRegistry.registerTileEntity(TileGenerator.class, MODID + ":coal_generator"); GameRegistry.registerTileEntity(TileMachine.class, MODID + ":machine"); proxy.preInit(); }
+    @Mod.EventHandler public void init(FMLInitializationEvent event) { proxy.init(); }
+}

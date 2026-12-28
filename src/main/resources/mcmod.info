@@ -1,0 +1,14 @@
+[
+  {
+    "modid": "importationtech",
+    "name": "Importation Tech",
+    "description": "Máquinas tecnológicas compactas, energia e processamento.",
+    "version": "${version}",
+    "mcversion": "1.12.2",
+    "authorList": ["Mikael"],
+    "credits": "",
+    "logoFile": "",
+    "screenshots": [],
+    "dependencies": []
+  }
+]
