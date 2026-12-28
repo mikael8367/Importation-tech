@@ -39,7 +39,11 @@ public class TileGenerator extends TileEntity implements ITickable {
 
         @Override
         public int extractEnergy(int max, boolean simulate) {
-            return energy.extractEnergy(max, simulate);
+            int extracted = energy.extractEnergy(max, simulate);
+            if (!simulate && extracted > 0) {
+                markDirty();
+            }
+            return extracted;
         }
 
         @Override

@@ -70,7 +70,11 @@ public class TileMachine extends TileEntity implements ITickable {
     private final IEnergyStorage energyCapability = new IEnergyStorage() {
         @Override
         public int receiveEnergy(int maxReceive, boolean simulate) {
-            return energy.receiveEnergy(maxReceive, simulate);
+            int received = energy.receiveEnergy(maxReceive, simulate);
+            if (!simulate && received > 0) {
+                markDirty();
+            }
+            return received;
         }
 
         @Override
