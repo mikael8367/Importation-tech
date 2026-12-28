@@ -21,7 +21,7 @@ public class ImportationTech {
     public static final String NAME = "Importation Tech";
     public static final String VERSION = "0.1.0";
     public static final net.minecraft.creativetab.CreativeTabs CREATIVE_TAB = new net.minecraft.creativetab.CreativeTabs("importationtech") {
-        @Override public net.minecraft.item.Item getTabIconItem() { return ModItems.MACHINE_FRAME; }
+        @Override public ItemStack getTabIconItem() { return new ItemStack(ModItems.MACHINE_FRAME); }
     };
     @Mod.Instance(MODID) public static ImportationTech INSTANCE;
     @SidedProxy(clientSide = "br.com.mikael8367.importationtech.proxy.ClientProxy", serverSide = "br.com.mikael8367.importationtech.proxy.CommonProxy")
