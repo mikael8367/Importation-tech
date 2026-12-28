@@ -32,6 +32,6 @@ Requer JDK 8. Execute `./gradlew build` depois de adicionar o Gradle Wrapper (ai
 
 - Corrigir e testar a recuperação dos dados de máquina ao quebrar, seguindo o checklist acima.
 - Completar GUI/container, receitas específicas de cada máquina e saída/entrada apropriada.
-- Criar modelos 3D e texturas distintas para cada máquina; os modelos atuais são placeholders do JSON vanilla.
+- Finalizar modelos e criar texturas distintas para cada máquina; os arquivos de modelo atuais existem, mas ainda usam referências visuais vanilla/placeholder.
 - Adicionar testes automatizados de receitas, energia, persistência e compatibilidade com Forge 1.12.2.
 - Executar cliente dedicado e confirmar jogabilidade, consumo de memória e FPS em hardware real.
