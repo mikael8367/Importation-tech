@@ -18,7 +18,7 @@ public final class ModItems {
     public static final Item ALLOY_INGOT = add("alloy_ingot");
     public static final Item CIRCUIT = add("basic_circuit");
     public static final Item MACHINE_FRAME = add("machine_frame");
-    private static Item add(String name) { Item i = new Item().setRegistryName(ImportationTech.MODID,name).setUnlocalizedName(ImportationTech.MODID+"."+name); ITEMS.add(i); return i; }
+    private static Item add(String name) { Item i = new Item().setRegistryName(ImportationTech.MODID,name).setUnlocalizedName(ImportationTech.MODID+"."+name).setCreativeTab(ImportationTech.CREATIVE_TAB); ITEMS.add(i); return i; }
     public static void init() {}
     @SubscribeEvent public static void register(RegistryEvent.Register<Item> e) { for(Item i:ITEMS)e.getRegistry().register(i); }
 }

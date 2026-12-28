@@ -27,3 +27,5 @@ gui.importationtech.alloy_furnace.recipe=2 cobre + 1 estanho
 item.importationtech.copper_dust=Pó de cobre
 item.importationtech.tin_dust=Pó de estanho
 item.importationtech.lead_dust=Pó de chumbo
+
+itemGroup.importationtech=Importation Tech
