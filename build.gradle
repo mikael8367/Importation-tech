@@ -22,8 +22,13 @@ minecraft {
     }
 }
 
+repositories {
+    maven { url = 'https://cursemaven.com' }
+}
+
 dependencies {
     minecraft 'net.minecraftforge:forge:1.12.2-14.23.5.2860'
+    compileOnly fg.deobf('curse.maven:mekanism-268560:2835176')
 }
 
 processResources {

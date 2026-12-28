@@ -1,5 +1,7 @@
 package br.com.mikael8367.importationtech.tile;
 
+import mekanism.api.energy.IStrictEnergyOutputter;
+import mekanism.api.energy.IStrictEnergyStorage;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
@@ -10,12 +12,11 @@ import net.minecraft.util.EnumFacing;
 import net.minecraft.util.ITickable;
 import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.energy.CapabilityEnergy;
-import net.minecraftforge.energy.EnergyStorage;
 import net.minecraftforge.energy.IEnergyStorage;
 import net.minecraftforge.items.CapabilityItemHandler;
 import net.minecraftforge.items.ItemStackHandler;
 
-public class TileGenerator extends TileEntity implements ITickable {
+public class TileGenerator extends TileEntity implements ITickable, IStrictEnergyOutputter, IStrictEnergyStorage {
     private final Item coalBlockItem = Item.getItemFromBlock(Blocks.COAL_BLOCK);
     private final ItemStackHandler inv = new ItemStackHandler(1) {
         @Override
@@ -30,7 +31,11 @@ public class TileGenerator extends TileEntity implements ITickable {
         }
     };
 
-    private EnergyStorage energy = new EnergyStorage(20000, 100, 100);
+    // Mekanism Joules are authoritative; Forge Energy remains a compatibility wrapper.
+    private static final double MAX_ENERGY = 50000.0D;
+    private static final double FE_TO_JOULES = 2.5D;
+    private static final double MAX_FE_OUTPUT = 100.0D;
+    private double energyJoules = 0.0D;
     private final IEnergyStorage energyCapability = new IEnergyStorage() {
         @Override
         public int receiveEnergy(int max, boolean simulate) {
@@ -39,26 +44,28 @@ public class TileGenerator extends TileEntity implements ITickable {
 
         @Override
         public int extractEnergy(int max, boolean simulate) {
-            int extracted = energy.extractEnergy(max, simulate);
-            if (!simulate && extracted > 0) {
-                markDirty();
-            }
-            return extracted;
+            if (max <= 0) return 0;
+            int requested = (int) Math.min(max, MAX_FE_OUTPUT);
+            int wholeFeAvailable = (int) Math.floor(energyJoules / FE_TO_JOULES);
+            int extractedFe = Math.min(requested, wholeFeAvailable);
+            if (extractedFe <= 0) return 0;
+            pullEnergy(null, extractedFe * FE_TO_JOULES, simulate);
+            return extractedFe;
         }
 
         @Override
         public int getEnergyStored() {
-            return energy.getEnergyStored();
+            return (int) Math.floor(energyJoules / FE_TO_JOULES);
         }
 
         @Override
         public int getMaxEnergyStored() {
-            return energy.getMaxEnergyStored();
+            return (int) Math.floor(MAX_ENERGY / FE_TO_JOULES);
         }
 
         @Override
         public boolean canExtract() {
-            return energy.getEnergyStored() > 0;
+            return energyJoules > 0.0D;
         }
 
         @Override
@@ -72,7 +79,7 @@ public class TileGenerator extends TileEntity implements ITickable {
     @Override
     public void update() {
         if (world.isRemote) return;
-        if (burn <= 0 && !inv.getStackInSlot(0).isEmpty()) {
+        if (burn <= 0 && energyJoules < MAX_ENERGY && !inv.getStackInSlot(0).isEmpty()) {
             ItemStack fuel = inv.getStackInSlot(0);
             int ticks = fuel.getItem() == Items.COAL ? 1600
                     : fuel.getItem() == coalBlockItem ? 16000 : 0;
@@ -81,18 +88,50 @@ public class TileGenerator extends TileEntity implements ITickable {
                 burn = maxBurn = ticks;
             }
         }
-        if (burn > 0 && energy.getEnergyStored() < energy.getMaxEnergyStored()) {
+        if (burn > 0 && energyJoules < MAX_ENERGY) {
             burn--;
-            energy.receiveEnergy(20, false);
+            energyJoules = Math.min(MAX_ENERGY, energyJoules + 50.0D);
             markDirty();
         }
+    }
+
+    @Override
+    public double pullEnergy(EnumFacing side, double amount, boolean simulate) {
+        if (amount <= 0.0D || Double.isNaN(amount)) return 0.0D;
+        double extracted = Math.min(amount, energyJoules);
+        if (!simulate && extracted > 0.0D) {
+            energyJoules -= extracted;
+            markDirty();
+        }
+        return extracted;
+    }
+
+    @Override
+    public boolean canOutputEnergy(EnumFacing side) {
+        return energyJoules > 0.0D;
+    }
+
+    @Override
+    public double getEnergy() {
+        return energyJoules;
+    }
+
+    @Override
+    public void setEnergy(double energy) {
+        energyJoules = Double.isNaN(energy) ? 0.0D : Math.max(0.0D, Math.min(MAX_ENERGY, energy));
+        markDirty();
+    }
+
+    @Override
+    public double getMaxEnergy() {
+        return MAX_ENERGY;
     }
 
     @Override
     public NBTTagCompound writeToNBT(NBTTagCompound n) {
         super.writeToNBT(n);
         n.setTag("inv", inv.serializeNBT());
-        n.setInteger("energy", energy.getEnergyStored());
+        n.setDouble("energyJoules", energyJoules);
         n.setInteger("burn", burn);
         n.setInteger("maxBurn", maxBurn);
         return n;
@@ -102,14 +141,17 @@ public class TileGenerator extends TileEntity implements ITickable {
     public void readFromNBT(NBTTagCompound n) {
         super.readFromNBT(n);
         inv.deserializeNBT(n.getCompoundTag("inv"));
-        energy = new EnergyStorage(20000, 100, 100, n.getInteger("energy"));
-        burn = n.getInteger("burn");
-        maxBurn = n.getInteger("maxBurn");
+        // Migrate prototype saves, whose energy value was stored in Forge Energy.
+        double savedEnergy = n.hasKey("energyJoules") ? n.getDouble("energyJoules")
+                : n.getInteger("energy") * FE_TO_JOULES;
+        energyJoules = Double.isNaN(savedEnergy) ? 0.0D : Math.max(0.0D, Math.min(MAX_ENERGY, savedEnergy));
+        burn = Math.max(0, n.getInteger("burn"));
+        maxBurn = Math.max(0, n.getInteger("maxBurn"));
     }
 
     @Override
     public boolean hasCapability(Capability<?> c, EnumFacing f) {
-        return c == CapabilityItemHandler.ITEM_HANDLER_CAPABILITY
+        return (c == CapabilityItemHandler.ITEM_HANDLER_CAPABILITY && f != null)
                 || c == CapabilityEnergy.ENERGY || super.hasCapability(c, f);
     }
 

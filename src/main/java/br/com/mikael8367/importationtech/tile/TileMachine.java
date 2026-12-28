@@ -1,6 +1,7 @@
 package br.com.mikael8367.importationtech.tile;
 
 import br.com.mikael8367.importationtech.recipe.Recipes;
+import mekanism.api.energy.IStrictEnergyAcceptor;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
@@ -9,13 +10,12 @@ import net.minecraft.util.ITickable;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.energy.CapabilityEnergy;
-import net.minecraftforge.energy.EnergyStorage;
 import net.minecraftforge.energy.IEnergyStorage;
 import net.minecraftforge.items.CapabilityItemHandler;
 import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.items.ItemStackHandler;
 
-public class TileMachine extends TileEntity implements ITickable {
+public class TileMachine extends TileEntity implements ITickable, IStrictEnergyAcceptor {
     protected final ItemStackHandler inventory = new ItemStackHandler(3) {
         @Override
         protected void onContentsChanged(int slot) {
@@ -65,16 +65,22 @@ public class TileMachine extends TileEntity implements ITickable {
         }
     };
 
-    // The backing store supports internal consumption; the exposed capability is input-only.
-    protected EnergyStorage energy = new EnergyStorage(10000, 80, 80);
+    // Mekanism Joules are the source of truth. At Mekanism's default 2.5 J/FE,
+    // this preserves the prototype's former 10,000 FE capacity and 80 FE/t input.
+    private static final double MAX_ENERGY = 25000.0D;
+    private static final double FE_TO_JOULES = 2.5D;
+    private static final double MAX_FE_INPUT = 80.0D;
+    private double energyJoules = 0.0D;
     private final IEnergyStorage energyCapability = new IEnergyStorage() {
         @Override
         public int receiveEnergy(int maxReceive, boolean simulate) {
-            int received = energy.receiveEnergy(maxReceive, simulate);
-            if (!simulate && received > 0) {
-                markDirty();
-            }
-            return received;
+            if (maxReceive <= 0) return 0;
+            int requested = (int) Math.min(maxReceive, MAX_FE_INPUT);
+            int wholeFeAvailable = (int) Math.floor((MAX_ENERGY - energyJoules) / FE_TO_JOULES);
+            int acceptedFe = Math.min(requested, wholeFeAvailable);
+            if (acceptedFe <= 0) return 0;
+            acceptEnergy(null, acceptedFe * FE_TO_JOULES, simulate);
+            return acceptedFe;
         }
 
         @Override
@@ -84,12 +90,12 @@ public class TileMachine extends TileEntity implements ITickable {
 
         @Override
         public int getEnergyStored() {
-            return energy.getEnergyStored();
+            return (int) Math.floor(energyJoules / FE_TO_JOULES);
         }
 
         @Override
         public int getMaxEnergyStored() {
-            return energy.getMaxEnergyStored();
+            return (int) Math.floor(MAX_ENERGY / FE_TO_JOULES);
         }
 
         @Override
@@ -99,7 +105,7 @@ public class TileMachine extends TileEntity implements ITickable {
 
         @Override
         public boolean canReceive() {
-            return energy.canReceive();
+            return energyJoules < MAX_ENERGY;
         }
     };
     private int progress = 0;
@@ -110,7 +116,7 @@ public class TileMachine extends TileEntity implements ITickable {
         ResourceLocation machineId = world.getBlockState(pos).getBlock().getRegistryName();
         ItemStack in = inventory.getStackInSlot(0);
         ItemStack result = Recipes.output(machineId, in);
-        if (result.isEmpty() || energy.getEnergyStored() < 20) {
+        if (result.isEmpty() || energyJoules < 50.0D) {
             if (progress != 0) {
                 progress = 0;
                 markDirty();
@@ -122,7 +128,7 @@ public class TileMachine extends TileEntity implements ITickable {
                 || inventory.getStackInSlot(2).getCount() + result.getCount()
                 > inventory.getStackInSlot(2).getMaxStackSize())) return;
         progress++;
-        energy.extractEnergy(20, false);
+        energyJoules -= 50.0D;
         // Persist the updated energy and progress if the chunk is saved mid-cycle.
         markDirty();
         if (progress >= 40) {
@@ -134,10 +140,26 @@ public class TileMachine extends TileEntity implements ITickable {
     }
 
     @Override
+    public double acceptEnergy(EnumFacing side, double amount, boolean simulate) {
+        if (amount <= 0.0D || Double.isNaN(amount)) return 0.0D;
+        double accepted = Math.min(amount, MAX_ENERGY - energyJoules);
+        if (!simulate && accepted > 0.0D) {
+            energyJoules += accepted;
+            markDirty();
+        }
+        return accepted;
+    }
+
+    @Override
+    public boolean canReceiveEnergy(EnumFacing side) {
+        return energyJoules < MAX_ENERGY;
+    }
+
+    @Override
     public NBTTagCompound writeToNBT(NBTTagCompound n) {
         super.writeToNBT(n);
         n.setTag("inv", inventory.serializeNBT());
-        n.setInteger("energy", energy.getEnergyStored());
+        n.setDouble("energyJoules", energyJoules);
         n.setInteger("progress", progress);
         return n;
     }
@@ -146,13 +168,16 @@ public class TileMachine extends TileEntity implements ITickable {
     public void readFromNBT(NBTTagCompound n) {
         super.readFromNBT(n);
         inventory.deserializeNBT(n.getCompoundTag("inv"));
-        energy = new EnergyStorage(10000, 80, 80, n.getInteger("energy"));
-        progress = n.getInteger("progress");
+        // Migrate prototype saves, which stored this value as Forge Energy.
+        double savedEnergy = n.hasKey("energyJoules") ? n.getDouble("energyJoules")
+                : n.getInteger("energy") * FE_TO_JOULES;
+        energyJoules = Double.isNaN(savedEnergy) ? 0.0D : Math.max(0.0D, Math.min(MAX_ENERGY, savedEnergy));
+        progress = Math.max(0, Math.min(39, n.getInteger("progress")));
     }
 
     @Override
     public boolean hasCapability(Capability<?> c, EnumFacing f) {
-        return c == CapabilityItemHandler.ITEM_HANDLER_CAPABILITY
+        return (c == CapabilityItemHandler.ITEM_HANDLER_CAPABILITY && f != null)
                 || c == CapabilityEnergy.ENERGY || super.hasCapability(c, f);
     }
 

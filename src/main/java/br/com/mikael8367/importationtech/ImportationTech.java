@@ -12,7 +12,7 @@ import net.minecraftforge.fml.common.SidedProxy;
 import net.minecraftforge.fml.common.event.FMLInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
 
-@Mod(modid = ImportationTech.MODID, name = ImportationTech.NAME, version = ImportationTech.VERSION, acceptedMinecraftVersions = "[1.12.2]")
+@Mod(modid = ImportationTech.MODID, name = ImportationTech.NAME, version = ImportationTech.VERSION, acceptedMinecraftVersions = "[1.12.2]", dependencies = "required-after:mekanism")
 public class ImportationTech {
     public static final String MODID = "importationtech";
     public static final String NAME = "Importation Tech";
