@@ -4,6 +4,7 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemArmor;
 import net.minecraft.item.ItemSword;
 import net.minecraft.item.ItemPickaxe;
+import net.minecraft.item.ItemSpade;
 import net.minecraft.inventory.EntityEquipmentSlot;
 import net.minecraft.init.SoundEvents;
 import net.minecraftforge.common.util.EnumHelper;
@@ -29,11 +30,21 @@ public final class ModItems {
     public static final Item.ToolMaterial ALLOY_TOOL = EnumHelper.addToolMaterial("ALLOY", 2, 650, 8.0F, 3.0F, 14);
     public static final Item ALLOY_SWORD = addSword("alloy_sword");
     public static final Item ALLOY_PICKAXE = addPickaxe("alloy_pickaxe");
+    public static final Item ALLOY_SHOVEL = addShovel("alloy_shovel");
     public static final ItemArmor.ArmorMaterial ALLOY_ARMOR = EnumHelper.addArmorMaterial("ALLOY", ImportationTech.MODID + ":alloy", 34, new int[]{3, 8, 6, 3}, 12, SoundEvents.ITEM_ARMOR_EQUIP_IRON, 1.0F);
     public static final Item ALLOY_HELMET = addArmor("alloy_helmet", EntityEquipmentSlot.HEAD);
     public static final Item ALLOY_CHESTPLATE = addArmor("alloy_chestplate", EntityEquipmentSlot.CHEST);
     public static final Item ALLOY_LEGGINGS = addArmor("alloy_leggings", EntityEquipmentSlot.LEGS);
     public static final Item ALLOY_BOOTS = addArmor("alloy_boots", EntityEquipmentSlot.FEET);
+    private static final class AlloyShovel extends ItemSpade {
+        private AlloyShovel() { super(ALLOY_TOOL); }
+    }
+    private static Item addShovel(String name) {
+        Item item = new AlloyShovel().setRegistryName(ImportationTech.MODID, name)
+                .setUnlocalizedName(ImportationTech.MODID + "." + name).setCreativeTab(ImportationTech.CREATIVE_TAB);
+        ITEMS.add(item);
+        return item;
+    }
     private static final class AlloyPickaxe extends ItemPickaxe {
         private AlloyPickaxe() { super(ALLOY_TOOL); }
     }
