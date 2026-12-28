@@ -10,6 +10,10 @@ Protótipo inicial em desenvolvimento. O código inclui registro de itens e bloc
 
 O build automatizado do GitHub Actions compilou o projeto com sucesso em 28/12/2026, usando Java 8, Gradle 4.10.3, ForgeGradle 3.0.197 e Forge 1.12.2-14.23.5.2860. Isso confirma a compilação naquele commit, mas **não** confirma que o mod inicia ou funciona corretamente no cliente, em servidor dedicado ou no Galaxy A12. Nenhum teste dentro do Minecraft foi realizado; as GUIs, geração solar, geração de minérios e conexão de cabos Mekanism permanecem sem validação em jogo. O repositório ainda não inclui Gradle Wrapper, então o build local exige instalar as ferramentas compatíveis. A partir do commit `95a3055`, o CI disponibiliza o JAR compilado como artefato na página da execução do GitHub Actions por 14 dias. O download pode exigir login no GitHub. Esse artefato é experimental e não é uma release nem prova de funcionamento no jogo.
 
+## Revisão de acesso às GUIs
+
+O handler do lado do servidor agora rejeita IDs desconhecidos, posições em chunks não carregados e combinações de ID de GUI, bloco e tipo de TileEntity que não correspondem. Os Containers também mantêm a checagem de distância e validade do tile. Isso reduz exposição acidental de um inventário por um pedido de GUI incompatível, mas não foi submetido a teste de exploração ou em servidor real; não é uma alegação de auditoria de segurança.
+
 ## Dados ao quebrar máquinas — limitação conhecida
 
 As máquinas guardam inventário e energia no TileEntity (persistidos no NBT do bloco), mas ainda não serializam esses dados em seu ItemBlock nem soltam o conteúdo ao serem removidas. Portanto, quebrar uma máquina atualmente perde os itens dos slots e a energia armazenada; o bloco/item da máquina segue o comportamento normal de drop do Minecraft/Forge. Não trate esse drop do bloco como um backup dos dados internos.
