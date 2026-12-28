@@ -29,3 +29,8 @@ item.importationtech.tin_dust=Pó de estanho
 item.importationtech.lead_dust=Pó de chumbo
 
 itemGroup.importationtech=Importation Tech
+
+item.importationtech.alloy_helmet.name=Capacete de liga
+item.importationtech.alloy_chestplate.name=Peitoral de liga
+item.importationtech.alloy_leggings.name=Calças de liga
+item.importationtech.alloy_boots.name=Botas de liga
