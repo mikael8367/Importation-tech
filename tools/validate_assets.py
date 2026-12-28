@@ -65,7 +65,30 @@ def check_json_assets() -> None:
             errors.append(f"{path.relative_to(ROOT)}: invalid JSON: {exc}")
             continue
         rel = path.relative_to(ASSETS)
-        if "models" in rel.parts and isinstance(doc, dict):
+        if not isinstance(doc, dict):
+            continue
+        if rel.parts[0] == "blockstates":
+            def check_blockstate_models(value):
+                if isinstance(value, dict):
+                    for key, child in value.items():
+                        if key == "model" and isinstance(child, str) and child.startswith("importationtech:"):
+                            model_id = child.split(":", 1)[1]
+                            model_path = ASSETS / "models" / (model_id + ".json")
+                            if not model_path.is_file():
+                                errors.append(f"{path.relative_to(ROOT)}: missing referenced model {model_path.relative_to(ROOT)}")
+                        else:
+                            check_blockstate_models(child)
+                elif isinstance(value, list):
+                    for child in value:
+                        check_blockstate_models(child)
+            check_blockstate_models(doc)
+        if rel.parts[:1] == ("models",):
+            parent = doc.get("parent")
+            if isinstance(parent, str) and parent.startswith("importationtech:"):
+                parent_id = parent.split(":", 1)[1]
+                parent_path = ASSETS / "models" / (parent_id + ".json")
+                if not parent_path.is_file():
+                    errors.append(f"{path.relative_to(ROOT)}: missing referenced parent model {parent_path.relative_to(ROOT)}")
             textures = doc.get("textures", {})
             if isinstance(textures, dict):
                 for key, value in textures.items():
