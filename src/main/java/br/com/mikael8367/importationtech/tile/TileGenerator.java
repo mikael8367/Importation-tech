@@ -1,7 +1,7 @@
 package br.com.mikael8367.importationtech.tile;
 import net.minecraft.item.ItemStack; import net.minecraft.item.Item; import net.minecraft.init.Items; import net.minecraft.nbt.NBTTagCompound; import net.minecraft.tileentity.TileEntity; import net.minecraft.util.ITickable; import net.minecraftforge.items.ItemStackHandler; import net.minecraftforge.items.CapabilityItemHandler; import net.minecraftforge.energy.CapabilityEnergy; import net.minecraftforge.energy.EnergyStorage; import net.minecraftforge.energy.IEnergyStorage; import net.minecraftforge.common.capabilities.Capability; import net.minecraft.util.EnumFacing;
 public class TileGenerator extends TileEntity implements ITickable {
- private final ItemStackHandler inv=new ItemStackHandler(1){@Override protected void onContentsChanged(int s){markDirty();}}; private final EnergyStorage energy=new EnergyStorage(20000,100,0);
+ private final ItemStackHandler inv=new ItemStackHandler(1){@Override protected void onContentsChanged(int s){markDirty();}}; private final EnergyStorage energy=new EnergyStorage(20000,100,100);
  private final IEnergyStorage energyCapability=new IEnergyStorage(){
   public int receiveEnergy(int max,boolean simulate){return 0;}
   public int extractEnergy(int max,boolean simulate){return energy.extractEnergy(max,simulate);}
