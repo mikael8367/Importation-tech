@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "minecraft:items/comparator"
+    "layer0": "importationtech:items/basic_circuit"
   }
 }
