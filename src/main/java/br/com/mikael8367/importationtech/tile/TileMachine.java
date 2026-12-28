@@ -112,6 +112,17 @@ public class TileMachine extends TileEntity implements ITickable, IStrictEnergyA
     };
     private int progress = 0;
 
+    public ItemStackHandler getInventory() { return inventory; }
+
+    public boolean isValidInput(ItemStack stack) {
+        ResourceLocation machineId = world == null ? null : world.getBlockState(pos).getBlock().getRegistryName();
+        return !stack.isEmpty() && !Recipes.output(machineId, stack).isEmpty();
+    }
+
+    public int getEnergyFe() { return (int) Math.floor(energyJoules / FE_TO_JOULES); }
+    public int getMaxEnergyFe() { return (int) Math.floor(MAX_ENERGY / FE_TO_JOULES); }
+    public int getProgress() { return progress; }
+
     @Override
     public void update() {
         if (world.isRemote) return;

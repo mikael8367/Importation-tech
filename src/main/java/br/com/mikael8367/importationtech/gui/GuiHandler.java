@@ -1,0 +1,26 @@
+package br.com.mikael8367.importationtech.gui;
+
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.world.World;
+import net.minecraftforge.fml.common.network.IGuiHandler;
+import net.minecraftforge.fml.common.network.NetworkRegistry;
+
+public class GuiHandler implements IGuiHandler {
+    public static void register() {
+        NetworkRegistry.INSTANCE.registerGuiHandler(br.com.mikael8367.importationtech.ImportationTech.INSTANCE, new GuiHandler());
+    }
+    @Override
+    public Object getServerGuiElement(int id, EntityPlayer player, World world, int x, int y, int z) {
+        BlockPos pos=new BlockPos(x,y,z);
+        if(id==0 && world.getTileEntity(pos) instanceof br.com.mikael8367.importationtech.tile.TileGenerator)
+            return new ContainerCoalGenerator(player.inventory,(br.com.mikael8367.importationtech.tile.TileGenerator)world.getTileEntity(pos));
+        if((id==1||id==2) && world.getTileEntity(pos) instanceof br.com.mikael8367.importationtech.tile.TileMachine)
+            return new ContainerMachine(player.inventory,(br.com.mikael8367.importationtech.tile.TileMachine)world.getTileEntity(pos));
+        return null;
+    }
+    @Override
+    public Object getClientGuiElement(int id, EntityPlayer player, World world, int x, int y, int z) {
+        return br.com.mikael8367.importationtech.ImportationTech.proxy.createClientGui(id, player, world, x, y, z);
+    }
+}

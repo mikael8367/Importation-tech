@@ -78,6 +78,13 @@ public class TileGenerator extends TileEntity implements ITickable, IStrictEnerg
     private int burn = 0;
     private int maxBurn = 0;
 
+    public ItemStackHandler getInventory() { return inv; }
+    public boolean isFuel(ItemStack stack) { return !stack.isEmpty() && (stack.getItem() == Items.COAL || stack.getItem() == coalBlockItem); }
+    public int getEnergyFe() { return (int) Math.floor(energyJoules / FE_TO_JOULES); }
+    public int getMaxEnergyFe() { return (int) Math.floor(MAX_ENERGY / FE_TO_JOULES); }
+    public int getBurnTime() { return burn; }
+    public int getMaxBurnTime() { return maxBurn; }
+
     @Override
     public void update() {
         if (world.isRemote) return;
