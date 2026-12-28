@@ -5,10 +5,8 @@ import net.minecraftforge.items.ItemStackHandler; import net.minecraftforge.item
 public class TileMachine extends TileEntity implements ITickable {
  protected final ItemStackHandler inventory=new ItemStackHandler(3){@Override protected void onContentsChanged(int slot){markDirty();}};
  protected final EnergyStorage energy=new EnergyStorage(10000,0,80);
- private final ResourceLocation machineId;
  private int progress=0;
- public TileMachine(ResourceLocation machineId){this.machineId=machineId;}
- @Override public void update(){ if(world.isRemote)return; ItemStack in=inventory.getStackInSlot(0); ItemStack result=Recipes.output(machineId,in);
+ @Override public void update(){ if(world.isRemote)return; ResourceLocation machineId=world.getBlockState(pos).getBlock().getRegistryName(); ItemStack in=inventory.getStackInSlot(0); ItemStack result=Recipes.output(machineId,in);
   if(result.isEmpty()||energy.getEnergyStored()<20){if(progress!=0){progress=0;markDirty();}return;}
   if(!inventory.getStackInSlot(2).isEmpty() && (!ItemStack.areItemsEqual(inventory.getStackInSlot(2),result)||inventory.getStackInSlot(2).getCount()+result.getCount()>inventory.getStackInSlot(2).getMaxStackSize()))return;
   progress++; energy.extractEnergy(20,false); if(progress>=40){inventory.extractItem(0,1,false);inventory.insertItem(2,result,false);progress=0;markDirty();}
