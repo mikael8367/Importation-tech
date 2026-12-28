@@ -4,13 +4,13 @@ Mod experimental para Minecraft Java 1.12.2 (Forge 14.23.5.2860), em pt-BR, com 
 
 ## Estado honesto
 
-O protótipo registra dois geradores (carvão e solar), três máquinas de processamento (triturador, forno de liga e forno elétrico), minérios de cobre, estanho e chumbo e energia Mekanism em Joules com compatibilidade Forge Energy. As GUIs próprias seguem o estilo clássico de inventário. O gerador solar produz 10 J/t sob luz do dia, céu aberto e luz direta, com armazenamento de 10.000 J. O forno elétrico processa minérios de cobre, estanho e chumbo em lingotes; o forno vanilla também funde esses minérios. O chumbo aparece em veios menores e mais profundos no Overworld, ainda sem balanceamento em jogo.
+O protótipo registra dois geradores (carvão e solar), três máquinas de processamento (triturador, forno de liga e forno elétrico), minérios de cobre, estanho e chumbo e energia Mekanism em Joules com compatibilidade Forge Energy. As GUIs próprias seguem o estilo clássico de inventário. O gerador solar produz 10 J/t sob luz do dia, céu aberto e luz direta, com armazenamento de 10.000 J. O forno elétrico processa minérios de cobre, estanho e chumbo em lingotes; o forno vanilla também funde esses minérios. O chumbo aparece em veios menores e mais profundos no Overworld, ainda sem balanceamento em jogo. A fundição de cobre, estanho e chumbo no forno vanilla é registrada no código Java; o JSON de chumbo não foi mantido porque o formato de fundição varia entre versões.
 
 As receitas e a distribuição dos minérios ainda são protótipos sem balanceamento ou validação em jogo. JEI está pendente. Não há release estável.
 
 ## Build e validação
 
-O GitHub Actions compilou o projeto e executou `tools/validate_assets.py`, que verifica JSON, decodificação e CRC de PNGs, referências de texturas vanilla e referências dos modelos/blockstates. A execução mais recente aprovada é [52370738490](https://github.com/mikael8367/Importation-tech/actions/runs/52370738490). O workflow também publica um JAR experimental baixável por 14 dias; ele **não** é uma release e o build não demonstra que o mod inicia ou funciona no jogo. Nenhum teste no cliente, servidor dedicado ou Galaxy A12 foi realizado. O repositório não inclui Gradle Wrapper.
+O GitHub Actions compilou o projeto e executou `tools/validate_assets.py`, que verifica JSON, decodificação e CRC de PNGs, referências de texturas vanilla e referências dos modelos/blockstates. A execução mais recente aprovada é [run 52372480747](https://github.com/mikael8367/Importation-tech/actions/runs/52372480747). O workflow também publica um JAR experimental baixável por 14 dias; ele **não** é uma release e o build não demonstra que o mod inicia ou funciona no jogo. Nenhum teste no cliente, servidor dedicado ou Galaxy A12 foi realizado. O repositório não inclui Gradle Wrapper.
 
 ## Dependência de energia
 
