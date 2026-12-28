@@ -4,9 +4,9 @@ Mod experimental para Minecraft Java 1.12.2 (Forge 14.23.5.2860), em pt-BR, com 
 
 ## Estado honesto
 
-O protótipo registra dois geradores (carvão e solar), três máquinas de processamento (triturador, forno de liga e forno elétrico), minérios de cobre, estanho e chumbo e energia Mekanism em Joules com compatibilidade Forge Energy. As GUIs próprias seguem o estilo clássico de inventário. O gerador solar produz 10 J/t sob luz do dia, céu aberto e luz direta, com armazenamento de 10.000 J. O forno elétrico processa minérios de cobre, estanho e chumbo em lingotes; o forno vanilla também funde esses minérios. O chumbo aparece em veios menores e mais profundos no Overworld, ainda sem balanceamento em jogo. A fundição de cobre, estanho e chumbo no forno vanilla é registrada no código Java; o JSON de chumbo não foi mantido porque o formato de fundição varia entre versões.
+O protótipo registra dois geradores (carvão e solar) e três máquinas de processamento (triturador, forno de liga e forno elétrico), com energia Mekanism em Joules e compatibilidade Forge Energy. O forno de liga agora combina 2 lingotes de cobre com 1 lingote de estanho para produzir um lingote de liga; os ingredientes e o balanceamento precisam de teste em jogo. As GUIs próprias seguem o estilo clássico de inventário. O gerador solar produz 10 J/t sob luz do dia, céu aberto e luz direta, com armazenamento de 10.000 J. O forno elétrico processa minérios de cobre, estanho e chumbo em lingotes; o forno vanilla também funde esses minérios. O chumbo aparece em veios menores e mais profundos no Overworld, ainda sem balanceamento em jogo. A fundição de cobre, estanho e chumbo no forno vanilla é registrada no código Java; o JSON de chumbo não foi mantido porque o formato de fundição varia entre versões.
 
-As receitas e a distribuição dos minérios ainda são protótipos sem balanceamento ou validação em jogo. JEI está pendente. Não há release estável.
+O forno de liga combina 2 lingotes de cobre e 1 de estanho para produzir 1 lingote de liga, com entrada dupla visível e encaminhamento de shift-click por tipo de item. Essa receita ainda requer validação e balanceamento no jogo. As demais receitas e a distribuição dos minérios também continuam em protótipo. JEI está pendente. Não há release estável.
 
 ## Build e validação
 

@@ -11,16 +11,22 @@ import net.minecraftforge.items.SlotItemHandler;
 
 public class ContainerMachine extends Container {
     private final TileMachine tile;
-    private static final int MACHINE_SLOT_COUNT = 2;
+    private final int machineSlotCount;
     private int syncedEnergy;
     private int syncedProgress;
     private boolean syncInitialized;
 
     public ContainerMachine(InventoryPlayer player, TileMachine tile) {
         this.tile = tile;
+        this.machineSlotCount = tile.isAlloyFurnace() ? 3 : 2;
         addSlotToContainer(new SlotItemHandler(tile.getInventory(), 0, 56, 35) {
-            @Override public boolean isItemValid(ItemStack stack) { return tile.isValidInput(stack); }
+            @Override public boolean isItemValid(ItemStack stack) { return tile.isValidInput(0, stack); }
         });
+        if (tile.isAlloyFurnace()) {
+            addSlotToContainer(new SlotItemHandler(tile.getInventory(), 1, 80, 35) {
+                @Override public boolean isItemValid(ItemStack stack) { return tile.isValidInput(1, stack); }
+            });
+        }
         addSlotToContainer(new SlotItemHandler(tile.getInventory(), 2, 116, 35) {
             @Override public boolean isItemValid(ItemStack stack) { return false; }
         });
@@ -52,14 +58,21 @@ public class ContainerMachine extends Container {
     public int getSyncedProgress(){return syncedProgress;}
     @Override public boolean canInteractWith(EntityPlayer player) { return !tile.isInvalid() && player.getDistanceSq(tile.getPos())<=64.0D; }
     @Override public ItemStack transferStackInSlot(EntityPlayer player,int index) {
-        ItemStack empty=ItemStack.EMPTY; if(index<0||index>=inventorySlots.size())return empty;
-        Slot slot=inventorySlots.get(index);if(slot==null||!slot.getHasStack())return empty;
+        ItemStack empty=ItemStack.EMPTY;
+        if(index<0||index>=inventorySlots.size()) return empty;
+        Slot slot=inventorySlots.get(index);
+        if(slot==null||!slot.getHasStack()) return empty;
         ItemStack stack=slot.getStack(), original=stack.copy();
-        if(index<MACHINE_SLOT_COUNT) { if(!mergeItemStack(stack,MACHINE_SLOT_COUNT,inventorySlots.size(),true))return empty; }
-        else if(tile.isValidInput(stack)) { if(!mergeItemStack(stack,0,1,false))return empty; }
-        else return empty;
-        if(stack.getCount()==original.getCount())return empty;
-        if(stack.isEmpty())slot.putStack(ItemStack.EMPTY);else slot.onSlotChanged();
-        slot.onTake(player,stack);return original;
+        if(index<machineSlotCount) {
+            if(!mergeItemStack(stack,machineSlotCount,inventorySlots.size(),true)) return empty;
+        } else {
+            int inputSlot=tile.getInputSlot(stack);
+            if(inputSlot<0) return empty;
+            if(!mergeItemStack(stack,inputSlot,inputSlot+1,false)) return empty;
+        }
+        if(stack.getCount()==original.getCount()) return empty;
+        if(stack.isEmpty()) slot.putStack(ItemStack.EMPTY); else slot.onSlotChanged();
+        slot.onTake(player,stack);
+        return original;
     }
 }

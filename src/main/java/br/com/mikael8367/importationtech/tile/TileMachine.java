@@ -3,6 +3,7 @@ package br.com.mikael8367.importationtech.tile;
 import br.com.mikael8367.importationtech.MekanismEnergyCapabilities;
 
 import br.com.mikael8367.importationtech.recipe.Recipes;
+import br.com.mikael8367.importationtech.block.ModBlocks;
 import mekanism.api.energy.IStrictEnergyAcceptor;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
@@ -38,9 +39,7 @@ public class TileMachine extends TileEntity implements ITickable, IStrictEnergyA
 
         @Override
         public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-            if (slot != 0 || !isItemValid(slot, stack)) {
-                return stack;
-            }
+            if (!isItemValid(slot, stack)) return stack;
             return inventory.insertItem(slot, stack, simulate);
         }
 
@@ -59,11 +58,8 @@ public class TileMachine extends TileEntity implements ITickable, IStrictEnergyA
 
         @Override
         public boolean isItemValid(int slot, ItemStack stack) {
-            if (slot != 0 || stack.isEmpty()) {
-                return false;
-            }
             ResourceLocation machineId = world == null ? null : world.getBlockState(pos).getBlock().getRegistryName();
-            return !Recipes.output(machineId, stack).isEmpty();
+            return Recipes.validInput(machineId, slot, stack);
         }
     };
 
@@ -114,21 +110,32 @@ public class TileMachine extends TileEntity implements ITickable, IStrictEnergyA
 
     public ItemStackHandler getInventory() { return inventory; }
 
-    public boolean isValidInput(ItemStack stack) {
+    public boolean isValidInput(int slot, ItemStack stack) {
         ResourceLocation machineId = world == null ? null : world.getBlockState(pos).getBlock().getRegistryName();
-        return !stack.isEmpty() && !Recipes.output(machineId, stack).isEmpty();
+        return Recipes.validInput(machineId, slot, stack);
     }
 
     public int getEnergyFe() { return (int) Math.floor(energyJoules / FE_TO_JOULES); }
     public int getMaxEnergyFe() { return (int) Math.floor(MAX_ENERGY / FE_TO_JOULES); }
     public int getProgress() { return progress; }
 
+    public boolean isAlloyFurnace() {
+        return world != null && ModBlocks.ALLOY_FURNACE.getRegistryName().equals(world.getBlockState(pos).getBlock().getRegistryName());
+    }
+
+    public int getInputSlot(ItemStack stack) {
+        ResourceLocation machineId = world == null ? null : world.getBlockState(pos).getBlock().getRegistryName();
+        if (Recipes.validInput(machineId, 0, stack)) return 0;
+        if (Recipes.validInput(machineId, 1, stack)) return 1;
+        return -1;
+    }
+
     @Override
     public void update() {
         if (world.isRemote) return;
         ResourceLocation machineId = world.getBlockState(pos).getBlock().getRegistryName();
         ItemStack in = inventory.getStackInSlot(0);
-        ItemStack result = Recipes.output(machineId, in);
+        ItemStack result = Recipes.output(machineId, in, inventory.getStackInSlot(1));
         if (result.isEmpty() || energyJoules < 50.0D) {
             if (progress != 0) {
                 progress = 0;
@@ -140,12 +147,15 @@ public class TileMachine extends TileEntity implements ITickable, IStrictEnergyA
                 && (!ItemStack.areItemsEqual(inventory.getStackInSlot(2), result)
                 || inventory.getStackInSlot(2).getCount() + result.getCount()
                 > inventory.getStackInSlot(2).getMaxStackSize())) return;
+        boolean alloyRecipe = Recipes.isAlloyMachine(machineId);
+        if (alloyRecipe && (in.getCount() < 2 || inventory.getStackInSlot(1).getCount() < 1)) return;
         progress++;
         energyJoules -= 50.0D;
         // Persist the updated energy and progress if the chunk is saved mid-cycle.
         markDirty();
         if (progress >= 40) {
-            inventory.extractItem(0, 1, false);
+            inventory.extractItem(0, alloyRecipe ? 2 : 1, false);
+            if (alloyRecipe) inventory.extractItem(1, 1, false);
             inventory.insertItem(2, result, false);
             progress = 0;
             markDirty();
