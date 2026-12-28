@@ -30,7 +30,8 @@ public final class Recipes {
                     || item == Item.getItemFromBlock(ModBlocks.TIN_ORE)
                     || item == Item.getItemFromBlock(ModBlocks.LEAD_ORE)
                     || item == Item.getItemFromBlock(ModBlocks.SILVER_ORE)
-                    || item == ModItems.COPPER_DUST || item == ModItems.TIN_DUST || item == ModItems.LEAD_DUST;
+                    || item == ModItems.COPPER_DUST || item == ModItems.TIN_DUST || item == ModItems.LEAD_DUST
+                    || item == ModItems.SILVER_DUST;
         }
         return false;
     }
@@ -41,13 +42,13 @@ public final class Recipes {
             if (item == Item.getItemFromBlock(ModBlocks.COPPER_ORE)) return new ItemStack(ModItems.COPPER_DUST, 2);
             if (item == Item.getItemFromBlock(ModBlocks.TIN_ORE)) return new ItemStack(ModItems.TIN_DUST, 2);
             if (item == Item.getItemFromBlock(ModBlocks.LEAD_ORE)) return new ItemStack(ModItems.LEAD_DUST, 2);
-            if (item == Item.getItemFromBlock(ModBlocks.SILVER_ORE)) return new ItemStack(ModItems.SILVER_INGOT);
+            if (item == Item.getItemFromBlock(ModBlocks.SILVER_ORE)) return new ItemStack(ModItems.SILVER_DUST, 2);
         }
         if (ModBlocks.ELECTRIC_FURNACE.getRegistryName().equals(machine)) {
             if (item == Item.getItemFromBlock(ModBlocks.COPPER_ORE) || item == ModItems.COPPER_DUST) return new ItemStack(ModItems.COPPER_INGOT);
             if (item == Item.getItemFromBlock(ModBlocks.TIN_ORE) || item == ModItems.TIN_DUST) return new ItemStack(ModItems.TIN_INGOT);
             if (item == Item.getItemFromBlock(ModBlocks.LEAD_ORE) || item == ModItems.LEAD_DUST) return new ItemStack(ModItems.LEAD_INGOT);
-            if (item == Item.getItemFromBlock(ModBlocks.SILVER_ORE)) return new ItemStack(ModItems.SILVER_INGOT);
+            if (item == Item.getItemFromBlock(ModBlocks.SILVER_ORE) || item == ModItems.SILVER_DUST) return new ItemStack(ModItems.SILVER_INGOT);
         }
         return ItemStack.EMPTY;
     }

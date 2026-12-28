@@ -39,6 +39,7 @@ public class ImportationTech {
         GameRegistry.addSmelting(ModItems.COPPER_DUST, new ItemStack(ModItems.COPPER_INGOT), 0.35F);
         GameRegistry.addSmelting(ModItems.TIN_DUST, new ItemStack(ModItems.TIN_INGOT), 0.35F);
         GameRegistry.addSmelting(ModItems.LEAD_DUST, new ItemStack(ModItems.LEAD_INGOT), 0.35F);
+        GameRegistry.addSmelting(ModItems.SILVER_DUST, new ItemStack(ModItems.SILVER_INGOT), 0.35F);
         registerAlloyArmorRecipes();
         proxy.init();
     }
