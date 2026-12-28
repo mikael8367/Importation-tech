@@ -10,6 +10,7 @@ import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.energy.CapabilityEnergy;
 import net.minecraftforge.energy.EnergyStorage;
+import net.minecraftforge.energy.IEnergyStorage;
 import net.minecraftforge.items.CapabilityItemHandler;
 import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.items.ItemStackHandler;
@@ -64,7 +65,39 @@ public class TileMachine extends TileEntity implements ITickable {
         }
     };
 
-    protected final EnergyStorage energy = new EnergyStorage(10000, 0, 80);
+    // The backing store supports internal consumption; the exposed capability is input-only.
+    protected EnergyStorage energy = new EnergyStorage(10000, 80, 80);
+    private final IEnergyStorage energyCapability = new IEnergyStorage() {
+        @Override
+        public int receiveEnergy(int maxReceive, boolean simulate) {
+            return energy.receiveEnergy(maxReceive, simulate);
+        }
+
+        @Override
+        public int extractEnergy(int maxExtract, boolean simulate) {
+            return 0;
+        }
+
+        @Override
+        public int getEnergyStored() {
+            return energy.getEnergyStored();
+        }
+
+        @Override
+        public int getMaxEnergyStored() {
+            return energy.getMaxEnergyStored();
+        }
+
+        @Override
+        public boolean canExtract() {
+            return false;
+        }
+
+        @Override
+        public boolean canReceive() {
+            return energy.canReceive();
+        }
+    };
     private int progress = 0;
 
     @Override
@@ -98,7 +131,7 @@ public class TileMachine extends TileEntity implements ITickable {
     public NBTTagCompound writeToNBT(NBTTagCompound n) {
         super.writeToNBT(n);
         n.setTag("inv", inventory.serializeNBT());
-        n.setTag("energy", energy.serializeNBT());
+        n.setInteger("energy", energy.getEnergyStored());
         n.setInteger("progress", progress);
         return n;
     }
@@ -107,7 +140,7 @@ public class TileMachine extends TileEntity implements ITickable {
     public void readFromNBT(NBTTagCompound n) {
         super.readFromNBT(n);
         inventory.deserializeNBT(n.getCompoundTag("inv"));
-        energy.deserializeNBT(n.getCompoundTag("energy"));
+        energy = new EnergyStorage(10000, 80, 80, n.getInteger("energy"));
         progress = n.getInteger("progress");
     }
 
@@ -121,7 +154,7 @@ public class TileMachine extends TileEntity implements ITickable {
     @Override
     public <T> T getCapability(Capability<T> c, EnumFacing f) {
         if (c == CapabilityItemHandler.ITEM_HANDLER_CAPABILITY) return (T) automationInventory;
-        if (c == CapabilityEnergy.ENERGY) return (T) energy;
+        if (c == CapabilityEnergy.ENERGY) return (T) energyCapability;
         return super.getCapability(c, f);
     }
 }

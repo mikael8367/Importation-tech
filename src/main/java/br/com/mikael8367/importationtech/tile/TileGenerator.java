@@ -27,7 +27,7 @@ public class TileGenerator extends TileEntity implements ITickable {
         }
     };
 
-    private final EnergyStorage energy = new EnergyStorage(20000, 100, 100);
+    private EnergyStorage energy = new EnergyStorage(20000, 100, 100);
     private final IEnergyStorage energyCapability = new IEnergyStorage() {
         @Override
         public int receiveEnergy(int max, boolean simulate) {
@@ -85,7 +85,7 @@ public class TileGenerator extends TileEntity implements ITickable {
     public NBTTagCompound writeToNBT(NBTTagCompound n) {
         super.writeToNBT(n);
         n.setTag("inv", inv.serializeNBT());
-        n.setTag("energy", energy.serializeNBT());
+        n.setInteger("energy", energy.getEnergyStored());
         n.setInteger("burn", burn);
         n.setInteger("maxBurn", maxBurn);
         return n;
@@ -95,7 +95,7 @@ public class TileGenerator extends TileEntity implements ITickable {
     public void readFromNBT(NBTTagCompound n) {
         super.readFromNBT(n);
         inv.deserializeNBT(n.getCompoundTag("inv"));
-        energy.deserializeNBT(n.getCompoundTag("energy"));
+        energy = new EnergyStorage(20000, 100, 100, n.getInteger("energy"));
         burn = n.getInteger("burn");
         maxBurn = n.getInteger("maxBurn");
     }
