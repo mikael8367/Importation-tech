@@ -1,9 +1,0 @@
-{
-  "type": "minecraft:smelting",
-  "ingredient": {
-    "item": "importationtech:lead_ore"
-  },
-  "result": "importationtech:lead_ingot",
-  "experience": 0.7,
-  "cookingtime": 200
-}
