@@ -7,6 +7,7 @@ import net.minecraft.item.ItemPickaxe;
 import net.minecraft.item.ItemSpade;
 import net.minecraft.item.ItemAxe;
 import net.minecraft.item.ItemHoe;
+import net.minecraft.item.ItemShears;
 import net.minecraft.inventory.EntityEquipmentSlot;
 import net.minecraft.init.SoundEvents;
 import net.minecraftforge.common.util.EnumHelper;
@@ -35,11 +36,18 @@ public final class ModItems {
     public static final Item ALLOY_SHOVEL = addShovel("alloy_shovel");
     public static final Item ALLOY_AXE = addAxe("alloy_axe");
     public static final Item ALLOY_HOE = addHoe("alloy_hoe");
+    public static final Item ALLOY_SHEARS = addShears("alloy_shears");
     public static final ItemArmor.ArmorMaterial ALLOY_ARMOR = EnumHelper.addArmorMaterial("ALLOY", ImportationTech.MODID + ":alloy", 34, new int[]{3, 8, 6, 3}, 12, SoundEvents.ITEM_ARMOR_EQUIP_IRON, 1.0F);
     public static final Item ALLOY_HELMET = addArmor("alloy_helmet", EntityEquipmentSlot.HEAD);
     public static final Item ALLOY_CHESTPLATE = addArmor("alloy_chestplate", EntityEquipmentSlot.CHEST);
     public static final Item ALLOY_LEGGINGS = addArmor("alloy_leggings", EntityEquipmentSlot.LEGS);
     public static final Item ALLOY_BOOTS = addArmor("alloy_boots", EntityEquipmentSlot.FEET);
+    private static Item addShears(String name) {
+        Item item = new ItemShears().setRegistryName(ImportationTech.MODID, name)
+                .setUnlocalizedName(ImportationTech.MODID + "." + name).setCreativeTab(ImportationTech.CREATIVE_TAB);
+        ITEMS.add(item);
+        return item;
+    }
     private static Item addHoe(String name) {
         Item item = new ItemHoe(ALLOY_TOOL).setRegistryName(ImportationTech.MODID, name)
                 .setUnlocalizedName(ImportationTech.MODID + "." + name).setCreativeTab(ImportationTech.CREATIVE_TAB);
