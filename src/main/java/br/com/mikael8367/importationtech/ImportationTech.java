@@ -40,6 +40,7 @@ public class ImportationTech {
         GameRegistry.addSmelting(ModItems.TIN_DUST, new ItemStack(ModItems.TIN_INGOT), 0.35F);
         GameRegistry.addSmelting(ModItems.LEAD_DUST, new ItemStack(ModItems.LEAD_INGOT), 0.35F);
         GameRegistry.addSmelting(ModItems.SILVER_DUST, new ItemStack(ModItems.SILVER_INGOT), 0.35F);
+        GameRegistry.addSmelting(ModItems.NICKEL_DUST, new ItemStack(ModItems.NICKEL_INGOT), 0.35F);
         proxy.init();
     }
 
