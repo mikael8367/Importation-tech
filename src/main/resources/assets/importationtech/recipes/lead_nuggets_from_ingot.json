@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "importationtech:lead_ingot"
+    }
+  ],
+  "result": {
+    "item": "importationtech:lead_nugget",
+    "count": 9
+  }
+}

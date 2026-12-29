@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "importationtech:silver_ingot"
+    }
+  ],
+  "result": {
+    "item": "importationtech:silver_nugget",
+    "count": 9
+  }
+}

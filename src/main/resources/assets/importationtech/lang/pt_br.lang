@@ -49,3 +49,8 @@ tile.importationtech.nickel_ore.name=Minério de níquel
 item.importationtech.nickel_ingot.name=Lingote de níquel
 item.importationtech.nickel_dust.name=Pó de níquel
 item.importationtech.nickel_nugget.name=Pepita de níquel
+
+item.importationtech.copper_nugget.name=Pepita de cobre
+item.importationtech.tin_nugget.name=Pepita de estanho
+item.importationtech.lead_nugget.name=Pepita de chumbo
+item.importationtech.silver_nugget.name=Pepita de prata

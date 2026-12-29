@@ -30,6 +30,10 @@ public final class ModItems {
     public static final Item NICKEL_INGOT = add("nickel_ingot");
     public static final Item NICKEL_DUST = add("nickel_dust");
     public static final Item NICKEL_NUGGET = add("nickel_nugget");
+    public static final Item COPPER_NUGGET = add("copper_nugget");
+    public static final Item TIN_NUGGET = add("tin_nugget");
+    public static final Item LEAD_NUGGET = add("lead_nugget");
+    public static final Item SILVER_NUGGET = add("silver_nugget");
     public static final Item ALLOY_INGOT = add("alloy_ingot");
     public static final Item CIRCUIT = add("basic_circuit");
     public static final Item MACHINE_FRAME = add("machine_frame");

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "importationtech:tin_ingot"
+    }
+  ],
+  "result": {
+    "item": "importationtech:tin_nugget",
+    "count": 9
+  }
+}
