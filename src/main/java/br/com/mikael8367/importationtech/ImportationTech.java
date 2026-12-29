@@ -40,18 +40,8 @@ public class ImportationTech {
         GameRegistry.addSmelting(ModItems.TIN_DUST, new ItemStack(ModItems.TIN_INGOT), 0.35F);
         GameRegistry.addSmelting(ModItems.LEAD_DUST, new ItemStack(ModItems.LEAD_INGOT), 0.35F);
         GameRegistry.addSmelting(ModItems.SILVER_DUST, new ItemStack(ModItems.SILVER_INGOT), 0.35F);
-        registerAlloyArmorRecipes();
         proxy.init();
     }
-    private static void registerAlloyArmorRecipes() {
-        GameRegistry.addShapedRecipe(new net.minecraft.util.ResourceLocation(MODID, "alloy_helmet"), null,
-                new ItemStack(ModItems.ALLOY_HELMET), "AAA", "A A", 'A', ModItems.ALLOY_INGOT);
-        GameRegistry.addShapedRecipe(new net.minecraft.util.ResourceLocation(MODID, "alloy_chestplate"), null,
-                new ItemStack(ModItems.ALLOY_CHESTPLATE), "A A", "AAA", "AAA", 'A', ModItems.ALLOY_INGOT);
-        GameRegistry.addShapedRecipe(new net.minecraft.util.ResourceLocation(MODID, "alloy_leggings"), null,
-                new ItemStack(ModItems.ALLOY_LEGGINGS), "AAA", "A A", "A A", 'A', ModItems.ALLOY_INGOT);
-        GameRegistry.addShapedRecipe(new net.minecraft.util.ResourceLocation(MODID, "alloy_boots"), null,
-                new ItemStack(ModItems.ALLOY_BOOTS), "A A", "A A", 'A', ModItems.ALLOY_INGOT);
-    }
+
 
 }
