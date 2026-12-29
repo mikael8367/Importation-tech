@@ -54,3 +54,5 @@ item.importationtech.copper_nugget.name=Pepita de cobre
 item.importationtech.tin_nugget.name=Pepita de estanho
 item.importationtech.lead_nugget.name=Pepita de chumbo
 item.importationtech.silver_nugget.name=Pepita de prata
+
+item.importationtech.alloy_nugget.name=Pepita de liga
