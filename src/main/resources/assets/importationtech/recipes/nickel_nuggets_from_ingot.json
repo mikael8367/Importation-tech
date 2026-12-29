@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    { "item": "importationtech:nickel_ingot" }
+  ],
+  "result": { "item": "importationtech:nickel_nugget", "count": 9 }
+}

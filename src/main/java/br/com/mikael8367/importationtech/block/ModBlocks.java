@@ -23,7 +23,6 @@ public final class ModBlocks {
     public static final Block TIN_ORE=add(new BlockMineralOre("tin_ore"));
     public static final Block LEAD_ORE=add(new BlockMineralOre("lead_ore"));
     public static final Block SILVER_ORE=add(new BlockMineralOre("silver_ore"));
-    public static final Block NICKEL_ORE=add(new BlockMineralOre("nickel_ore"));
     private static Block add(Block b){b.setCreativeTab(ImportationTech.CREATIVE_TAB); BLOCKS.add(b); ITEMS.add(new ItemBlock(b).setRegistryName(b.getRegistryName()).setCreativeTab(ImportationTech.CREATIVE_TAB)); return b;}
     public static void init() {}
     @SubscribeEvent public static void register(RegistryEvent.Register<Block> e){for(Block b:BLOCKS)e.getRegistry().register(b);}
