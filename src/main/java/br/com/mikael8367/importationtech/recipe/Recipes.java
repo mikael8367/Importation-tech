@@ -24,7 +24,10 @@ public final class Recipes {
                     || item == Item.getItemFromBlock(ModBlocks.TIN_ORE)
                     || item == Item.getItemFromBlock(ModBlocks.LEAD_ORE)
                     || item == Item.getItemFromBlock(ModBlocks.SILVER_ORE)
-                    || item == Item.getItemFromBlock(ModBlocks.NICKEL_ORE);
+                    || item == Item.getItemFromBlock(ModBlocks.NICKEL_ORE)
+                    || item == ModItems.COPPER_INGOT || item == ModItems.TIN_INGOT
+                    || item == ModItems.LEAD_INGOT || item == ModItems.SILVER_INGOT
+                    || item == ModItems.NICKEL_INGOT || item == ModItems.ALLOY_INGOT;
         }
         if (ModBlocks.ELECTRIC_FURNACE.getRegistryName().equals(machine)) {
             return item == Item.getItemFromBlock(ModBlocks.COPPER_ORE)
@@ -46,6 +49,12 @@ public final class Recipes {
             if (item == Item.getItemFromBlock(ModBlocks.LEAD_ORE)) return new ItemStack(ModItems.LEAD_DUST, 2);
             if (item == Item.getItemFromBlock(ModBlocks.SILVER_ORE)) return new ItemStack(ModItems.SILVER_DUST, 2);
             if (item == Item.getItemFromBlock(ModBlocks.NICKEL_ORE)) return new ItemStack(ModItems.NICKEL_DUST, 2);
+            if (item == ModItems.COPPER_INGOT) return new ItemStack(ModItems.COPPER_NUGGET, 9);
+            if (item == ModItems.TIN_INGOT) return new ItemStack(ModItems.TIN_NUGGET, 9);
+            if (item == ModItems.LEAD_INGOT) return new ItemStack(ModItems.LEAD_NUGGET, 9);
+            if (item == ModItems.SILVER_INGOT) return new ItemStack(ModItems.SILVER_NUGGET, 9);
+            if (item == ModItems.NICKEL_INGOT) return new ItemStack(ModItems.NICKEL_NUGGET, 9);
+            if (item == ModItems.ALLOY_INGOT) return new ItemStack(ModItems.ALLOY_NUGGET, 9);
         }
         if (ModBlocks.ELECTRIC_FURNACE.getRegistryName().equals(machine)) {
             if (item == Item.getItemFromBlock(ModBlocks.COPPER_ORE) || item == ModItems.COPPER_DUST) return new ItemStack(ModItems.COPPER_INGOT);
