@@ -44,3 +44,7 @@ item.importationtech.alloy_shovel.name=Pá de liga
 item.importationtech.alloy_axe.name=Machado de liga
 item.importationtech.alloy_hoe.name=Enxada de liga
 item.importationtech.alloy_shears.name=Tesoura de liga
+
+tile.importationtech.nickel_ore.name=Minério de níquel
+item.importationtech.nickel_ingot.name=Lingote de níquel
+item.importationtech.nickel_dust.name=Pó de níquel

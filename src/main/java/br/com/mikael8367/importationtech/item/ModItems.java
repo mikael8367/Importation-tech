@@ -27,6 +27,8 @@ public final class ModItems {
     public static final Item TIN_DUST = add("tin_dust");
     public static final Item LEAD_DUST = add("lead_dust");
     public static final Item SILVER_DUST = add("silver_dust");
+    public static final Item NICKEL_INGOT = add("nickel_ingot");
+    public static final Item NICKEL_DUST = add("nickel_dust");
     public static final Item ALLOY_INGOT = add("alloy_ingot");
     public static final Item CIRCUIT = add("basic_circuit");
     public static final Item MACHINE_FRAME = add("machine_frame");

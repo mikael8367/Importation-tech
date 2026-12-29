@@ -16,10 +16,12 @@ public class OreWorldGenerator implements IWorldGenerator {
     private static final IBlockState TIN_ORE = ModBlocks.TIN_ORE.getDefaultState();
     private static final IBlockState LEAD_ORE = ModBlocks.LEAD_ORE.getDefaultState();
     private static final IBlockState SILVER_ORE = ModBlocks.SILVER_ORE.getDefaultState();
+    private static final IBlockState NICKEL_ORE = ModBlocks.NICKEL_ORE.getDefaultState();
     private static final WorldGenMinable COPPER_VEIN = new WorldGenMinable(COPPER_ORE, 7, state -> state.getBlock() == Blocks.STONE);
     private static final WorldGenMinable TIN_VEIN = new WorldGenMinable(TIN_ORE, 6, state -> state.getBlock() == Blocks.STONE);
     private static final WorldGenMinable LEAD_VEIN = new WorldGenMinable(LEAD_ORE, 5, state -> state.getBlock() == Blocks.STONE);
     private static final WorldGenMinable SILVER_VEIN = new WorldGenMinable(SILVER_ORE, 4, state -> state.getBlock() == Blocks.STONE);
+    private static final WorldGenMinable NICKEL_VEIN = new WorldGenMinable(NICKEL_ORE, 5, state -> state.getBlock() == Blocks.STONE);
 
     @Override
     public void generate(Random random, int chunkX, int chunkZ, World world,
@@ -31,6 +33,7 @@ public class OreWorldGenerator implements IWorldGenerator {
         generateVeins(TIN_VEIN, world, random, chunkX, chunkZ, 6, 6, 40);
         generateVeins(LEAD_VEIN, world, random, chunkX, chunkZ, 4, 5, 32);
         generateVeins(SILVER_VEIN, world, random, chunkX, chunkZ, 3, 12, 36);
+        generateVeins(NICKEL_VEIN, world, random, chunkX, chunkZ, 4, 10, 40);
     }
 
     private void generateVeins(WorldGenMinable generator, World world, Random random,
